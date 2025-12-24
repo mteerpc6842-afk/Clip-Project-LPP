@@ -1,30 +1,27 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import {
-    ItemsJSON,
-    SpecificationsJSON,
-  } from "@/app/src/constants/insertbyInterface";
+import { useEffect, useState } from "react";
 import NewRecordByInterface from "../page";
+import { getLastRecord, clearRecords } from "@/app/utils/indexedDB";
+import { ItemsJSON, SpecificationsJSON } from "@/app/src/constants/insertbyInterface";
 
 export default function Page() {
-  const searchParams = useSearchParams();
+  const [itemsJSON, setItemsJSON] = useState<ItemsJSON | undefined>(undefined);
+  const [specificationsJSON, setSpecificationsJSON] = useState<SpecificationsJSON | undefined>(undefined);
 
-  const itemsParam = searchParams.get("items");
-  const specsParam = searchParams.get("specs");
+  useEffect(() => {
+    const fetchRecord = async () => {
+      const record = await getLastRecord();
+      if (record) {
+        setItemsJSON(record.items);
+        setSpecificationsJSON(record.specs);
+        await clearRecords(); // clear after loading
+      }
+    };
+    fetchRecord();
+  }, []);
 
-  const itemsJSON: ItemsJSON | undefined = itemsParam
-    ? JSON.parse(decodeURIComponent(itemsParam))
-    : undefined;
+  if (!itemsJSON || !specificationsJSON) return <p className="text-center py-20">Loading record...</p>;
 
-  const specificationsJSON: SpecificationsJSON | undefined = specsParam
-    ? JSON.parse(decodeURIComponent(specsParam))
-    : undefined;
-
-  return (
-    <NewRecordByInterface
-      itemsJSON={itemsJSON}
-      specificationsJSON={specificationsJSON}
-    />
-  );
+  return <NewRecordByInterface itemsJSON={itemsJSON} specificationsJSON={specificationsJSON} />;
 }

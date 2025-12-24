@@ -7,7 +7,7 @@ function Insert() {
   const [showNewOptions, setShowNewOptions] = useState(false);
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-rose-100 via-white to-emerald-100 flex items-center justify-center px-6">
+    <div className="min-h-screen w-full bg-gradient-to-br from-rose-200 via-white to-emerald-300 flex items-center justify-center px-6">
       <div className="max-w-3xl w-full">
         {/* Glass Container */}
         <div className="rounded-3xl border border-white/30 bg-white/40 backdrop-blur-xl shadow-xl p-10 md:p-14">

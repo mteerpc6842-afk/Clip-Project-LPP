@@ -1,10 +1,13 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
 
 const RecordActionCards = () => {
   return (
     <div className="flex flex-col sm:flex-row gap-8 w-full max-w-3xl mx-auto">
       {/* Insert Record Card */}
-      <div className="group relative flex-1 rounded-3xl p-8 bg-white backdrop-blur-xl border border-border/40 shadow-[0_10px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_70px_rgba(0,0,0,0.14)] cursor-pointer overflow-hidden">
+      <Link href="/insert" className="group relative flex-1 rounded-3xl p-8 bg-white backdrop-blur-xl border border-border/40 shadow-[0_10px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_70px_rgba(0,0,0,0.14)] cursor-pointer overflow-hidden">
         {/* Accent line */}
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-saffron via-saffron-light to-saffron" />
 
@@ -14,21 +17,20 @@ const RecordActionCards = () => {
         {/* Hover glow */}
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(255,153,51,0.18),transparent_60%)]" />
 
-        {/* Icon (40px preserved) */}
+        {/* Icon */}
         <div className="relative z-10 mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-saffron/15 group-hover:scale-110 transition-transform duration-300">
           <Image src="/svg/add.svg" alt="Insert" width={40} height={40} />
         </div>
 
-        {/* Main Heading (Highlighted Properly) */}
-        <a href="/insert" className="relative z-10 font-display text-2xl font-bold text-black mb-3 tracking-tight">
+        {/* Heading */}
+        <h3 className="relative z-10 font-display text-2xl font-bold text-black mb-3 tracking-tight">
           Add & Edit Record
           <span className="block mt-1 h-[2px] w-10 bg-saffron rounded-full" />
-        </a>
+        </h3>
 
         {/* Description */}
         <p className="relative z-10 text-muted-foreground text-sm leading-relaxed mb-6">
-          Submit new government records securely through our verified digital
-          infrastructure with full audit tracking.
+          Submit new government records securely through our verified digital infrastructure with full audit tracking.
         </p>
 
         {/* Divider */}
@@ -42,10 +44,10 @@ const RecordActionCards = () => {
 
         {/* Bottom gradient */}
         <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-saffron/5 to-transparent" />
-      </div>
+      </Link>
 
       {/* Search Record Card */}
-      <div className="group relative flex-1 rounded-3xl p-8 bg-white backdrop-blur-xl border border-border/40 shadow-[0_10px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_70px_rgba(0,0,0,0.14)] cursor-pointer overflow-hidden">
+      <Link href="/search/filtersearch" className="group relative flex-1 rounded-3xl p-8 bg-white backdrop-blur-xl border border-border/40 shadow-[0_10px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_70px_rgba(0,0,0,0.14)] cursor-pointer overflow-hidden">
         {/* Accent line */}
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-indian-green via-indian-green-light to-indian-green" />
 
@@ -55,14 +57,12 @@ const RecordActionCards = () => {
         {/* Hover glow */}
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-[radial-gradient(circle_at_top,rgba(19,136,8,0.18),transparent_60%)]" />
 
-        {/* Icon (40px preserved) */}
+        {/* Icon */}
         <div className="relative z-10 mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-indian-green/15 group-hover:scale-110 transition-transform duration-300">
           <Image src="/svg/search.svg" alt="Search" width={40} height={40} />
         </div>
 
-    
-
-        {/* Main Heading (Highlighted Properly) */}
+        {/* Heading */}
         <h3 className="relative z-10 font-display text-2xl font-bold text-black mb-3 tracking-tight">
           Search Record
           <span className="block mt-1 h-[2px] w-10 bg-indian-green rounded-full" />
@@ -70,8 +70,7 @@ const RecordActionCards = () => {
 
         {/* Description */}
         <p className="relative z-10 text-muted-foreground text-sm leading-relaxed mb-6">
-          Instantly search and verify existing government records using our
-          intelligent and tamper-proof system.
+          Instantly search and verify existing government records using our intelligent and tamper-proof system.
         </p>
 
         {/* Divider */}
@@ -85,7 +84,7 @@ const RecordActionCards = () => {
 
         {/* Bottom gradient */}
         <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-indian-green/5 to-transparent" />
-      </div>
+      </Link>
     </div>
   );
 };

@@ -38,6 +38,8 @@ export async function mapSpecificationsWithAI(
   console.log("Prompt sent to llm", prompt);
 
   const response = await callOllama(prompt);
+  console.log("Response receieved from llm",response)
+  
   const cleanedResponse = extractJSON(response);
   console.log("Cleaned response is ",cleanedResponse)
 
