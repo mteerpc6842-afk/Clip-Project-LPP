@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Slip - Secure and Authentic Software",
-  description: "Slip is a secure web based solution for generating predefine sanctioned orders. Enjoy made by Interns - Shyam & Abraar :)",
+  title: "Clip - Secure and Authentic Software",
+  description: "Clip is web based application to store your data and view it in a efficient way. Enjoy made by Interns - Shyam & Abraar :)",
 };
 
 export default function RootLayout({

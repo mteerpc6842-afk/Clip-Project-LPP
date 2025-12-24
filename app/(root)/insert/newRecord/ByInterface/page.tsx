@@ -53,9 +53,11 @@ export default function NewRecordByInterface({
   const [date, setDate] = useState(initialState.date);
   const [vendorName, setVendorName] = useState(initialState.vendorName);
   const [items, setItems] = useState<Item[]>(initialState.items);
-  const [collapsed, setCollapsed] = useState<boolean[]>(() =>
+  const [collapsed, setCollapsed] = useState<boolean[]>(
     initialState.items.map(() => false)
   );
+
+  /* -------------------- ITEM HANDLERS -------------------- */
 
   const addNewItem = () => {
     setItems((prev) => [
@@ -74,6 +76,11 @@ export default function NewRecordByInterface({
     setCollapsed((prev) => [...prev, false]);
   };
 
+  const removeItem = (index: number) => {
+    setItems((prev) => prev.filter((_, i) => i !== index));
+    setCollapsed((prev) => prev.filter((_, i) => i !== index));
+  };
+
   const toggleCollapse = (index: number) => {
     setCollapsed((prev) => {
       const next = [...prev];
@@ -90,12 +97,27 @@ export default function NewRecordByInterface({
     });
   };
 
+  /* ---------------- SPECIFICATION HANDLERS ---------------- */
+
   const addSpecification = (itemIndex: number) => {
     setItems((prev) => {
       const next = [...prev];
       next[itemIndex] = {
         ...next[itemIndex],
         specifications: [...next[itemIndex].specifications, { value: "" }],
+      };
+      return next;
+    });
+  };
+
+  const removeSpecification = (itemIndex: number, specIndex: number) => {
+    setItems((prev) => {
+      const next = [...prev];
+      next[itemIndex] = {
+        ...next[itemIndex],
+        specifications: next[itemIndex].specifications.filter(
+          (_, i) => i !== specIndex
+        ),
       };
       return next;
     });
@@ -114,6 +136,8 @@ export default function NewRecordByInterface({
       return next;
     });
   };
+
+  /* -------------------- JSON OUTPUT -------------------- */
 
   const generateAndLogJSON = () => {
     const itemsJSONOutput = items.map((item) => ({
@@ -142,14 +166,14 @@ export default function NewRecordByInterface({
     console.log(specificationsJSONOutput);
   };
 
+  /* -------------------- UI -------------------- */
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-100 via-white to-emerald-100 px-6 py-16">
       <div className="max-w-6xl mx-auto space-y-12">
-        <div className="text-center">
-          <h1 className="text-4xl font-semibold text-gray-900">
-            {isEditMode ? "Update Purchase Record" : "New Purchase Record"}
-          </h1>
-        </div>
+        <h1 className="text-center text-4xl font-semibold">
+          {isEditMode ? "Update Purchase Record" : "New Purchase Record"}
+        </h1>
 
         <div className="rounded-3xl bg-white/50 backdrop-blur-xl border p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           <Input label="Project Name" value={projectName} onChange={setProjectName} disabled={isEditMode} />
@@ -160,16 +184,31 @@ export default function NewRecordByInterface({
         <div className="space-y-10">
           {items.map((item, itemIndex) => (
             <div key={itemIndex} className="rounded-3xl bg-white/60 backdrop-blur-xl border p-8 space-y-8">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-medium text-gray-800">
+              <div className="flex justify-between items-center gap-4">
+                <h2 className="text-lg font-medium">
                   Item {itemIndex + 1}
+                  {collapsed[itemIndex] && item.item_name && (
+                    <span className="ml-2 text-sm text-gray-500">
+                      — {item.item_name}
+                    </span>
+                  )}
                 </h2>
-                <button
-                  onClick={() => toggleCollapse(itemIndex)}
-                  className="text-sm text-emerald-600 hover:underline"
-                >
-                  {collapsed[itemIndex] ? "Expand" : "Minimize"}
-                </button>
+
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => toggleCollapse(itemIndex)}
+                    className="text-sm text-emerald-600 hover:underline"
+                  >
+                    {collapsed[itemIndex] ? "Expand" : "Minimize"}
+                  </button>
+
+                  <button
+                    onClick={() => removeItem(itemIndex)}
+                    className="text-sm text-rose-600 hover:underline"
+                  >
+                    Remove Item
+                  </button>
+                </div>
               </div>
 
               {!collapsed[itemIndex] && (
@@ -186,18 +225,27 @@ export default function NewRecordByInterface({
 
                   <div className="space-y-4">
                     {item.specifications.map((spec, specIndex) => (
-                      <textarea
-                      key={specIndex}
-                      value={spec.value}
-                      onChange={(e) => updateSpecification(itemIndex, specIndex, e.target.value)}
-                      rows={5} // minimum 5 lines
-                      className="w-full resize-none rounded-xl border px-4 py-3 leading-relaxed"
-                      onInput={(e) => {
-                        const el = e.currentTarget;
-                        el.style.height = "auto";
-                        el.style.height = `${el.scrollHeight}px`;
-                      }}
-                    />
+                      <div key={specIndex} className="space-y-2">
+                        <textarea
+                          value={spec.value}
+                          onChange={(e) =>
+                            updateSpecification(itemIndex, specIndex, e.target.value)
+                          }
+                          rows={5}
+                          className="w-full resize-none rounded-xl border px-4 py-3"
+                          onInput={(e) => {
+                            const el = e.currentTarget;
+                            el.style.height = "auto";
+                            el.style.height = `${el.scrollHeight}px`;
+                          }}
+                        />
+                        <button
+                          onClick={() => removeSpecification(itemIndex, specIndex)}
+                          className="text-sm text-rose-600 hover:underline"
+                        >
+                          Remove Specification
+                        </button>
+                      </div>
                     ))}
 
                     <button
@@ -225,6 +273,8 @@ export default function NewRecordByInterface({
     </div>
   );
 }
+
+/* -------------------- INPUT COMPONENT -------------------- */
 
 function Input({
   label,
