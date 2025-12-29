@@ -32,38 +32,93 @@ function NewRecordByDocs() {
     setUploadMode(mode);
   };
 
+  // const handleSubmit = async () => {
+  //   if (!canSubmit) return;
+  //   setLoading(true);
+
+  //   // Sample JSON
+  //   const itemsJSON = [
+  //     { project_name: "Office Expansion", date: "2023-10-27", vendor_name: "TechSupply Corp", item_name: "Workstation Laptop", make: "Dell", model: "Precision 5570", category: "Hardware", price: 2500, quantity: 5, currency: "USD" },
+  //     { project_name: "Office Expansion", date: "2023-10-27", vendor_name: "TechSupply Corp", item_name: "Ergonomic Chair", make: "Herman Miller", model: "Aeron", category: "Furniture", price: 1200, quantity: 10, currency: "USD" },
+  //   ];
+
+  //   const specificationsJSON = [
+  //     { item_name: "Workstation Laptop", specification: "32GB DDR5 RAM" },
+  //     { item_name: "Workstation Laptop", specification: "1TB NVMe SSD" },
+  //     { item_name: "Workstation Laptop", specification: "NVIDIA RTX A1000 Graphics" },
+  //     { item_name: "Ergonomic Chair", specification: "Adjustable Lumbar Support" },
+  //     { item_name: "Ergonomic Chair", specification: "Graphite Frame Color" },
+  //   ];
+
+  //   try {
+  //     // Store in IndexedDB
+  //     await saveRecord({ items: itemsJSON, specs: specificationsJSON });
+
+  //     // Navigate to edit page
+  //     router.push("/insert/newRecord/ByInterface/RecordedInterface");
+  //   } catch (error) {
+  //     console.error(error);
+  //     alert("Failed to save locally. Please try again.");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
   const handleSubmit = async () => {
     if (!canSubmit) return;
     setLoading(true);
-
-    // Sample JSON
-    const itemsJSON = [
-      { project_name: "Office Expansion", date: "2023-10-27", vendor_name: "TechSupply Corp", item_name: "Workstation Laptop", make: "Dell", model: "Precision 5570", category: "Hardware", price: 2500, quantity: 5, currency: "USD" },
-      { project_name: "Office Expansion", date: "2023-10-27", vendor_name: "TechSupply Corp", item_name: "Ergonomic Chair", make: "Herman Miller", model: "Aeron", category: "Furniture", price: 1200, quantity: 10, currency: "USD" },
-    ];
-
-    const specificationsJSON = [
-      { item_name: "Workstation Laptop", specification: "32GB DDR5 RAM" },
-      { item_name: "Workstation Laptop", specification: "1TB NVMe SSD" },
-      { item_name: "Workstation Laptop", specification: "NVIDIA RTX A1000 Graphics" },
-      { item_name: "Ergonomic Chair", specification: "Adjustable Lumbar Support" },
-      { item_name: "Ergonomic Chair", specification: "Graphite Frame Color" },
-    ];
-
+  
     try {
-      // Store in IndexedDB
-      await saveRecord({ items: itemsJSON, specs: specificationsJSON });
-
+      if (uploadMode === "excel-only") {
+        // Excel-only mode
+        const formData = new FormData();
+        if (productExcel) formData.append("itemsFile", productExcel);
+        if (specExcel) formData.append("specsFile", specExcel);
+  
+        const response = await fetch("/api/parseExcelData", {
+          method: "POST",
+          body: formData,
+        });
+  
+        if (!response.ok) throw new Error("Failed to upload Excel files");
+  
+        const { itemsJSON, specificationsJSON } = await response.json();
+        console.log("Parsed items:", itemsJSON);
+        console.log("Parsed specs:", specificationsJSON);
+  
+        await saveRecord({ items: itemsJSON, specs: specificationsJSON });
+  
+      } else if (uploadMode === "excel-doc") {
+        // Excel + Word/PDF mode
+        const formData = new FormData();
+        if (productExcel) formData.append("itemsFile", productExcel);
+        if (docFile) formData.append("specsFile", docFile); // Word or PDF
+  
+        const response = await fetch("/api/parseData", {
+          method: "POST",
+          body: formData,
+        });
+  
+        if (!response.ok) throw new Error("Failed to upload Excel & Document files");
+  
+        const { itemsJSON, specificationsJSON } = await response.json();
+        console.log("Parsed items:", itemsJSON);
+        console.log("Parsed specs:", specificationsJSON);
+  
+        await saveRecord({ items: itemsJSON, specs: specificationsJSON });
+      }
+  
       // Navigate to edit page
       router.push("/insert/newRecord/ByInterface/RecordedInterface");
+  
     } catch (error) {
       console.error(error);
-      alert("Failed to save locally. Please try again.");
+      alert("Failed to upload or process files. Please try again.");
     } finally {
       setLoading(false);
     }
   };
-
+  
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-indigo-100 px-6 py-16">
       <div className="mx-auto max-w-7xl space-y-14">

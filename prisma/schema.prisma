@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+
+model Product {
+  id            Int             @id @default(autoincrement())
+  project_name  String
+  purchase_date DateTime
+  vendor_name   String?
+  item_name     String   @db.MediumText
+  make          String?
+  model         String?
+  category      String?
+  price         Decimal?
+  quantity      Int?
+  currency      String?
+  created_at    DateTime        @default(now())
+  specifications Specification[]
+}
+
+model Specification {
+  id          Int      @id @default(autoincrement())
+  specification String @db.LongText
+  product_id  Int
+  created_at  DateTime @default(now())
+
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+}

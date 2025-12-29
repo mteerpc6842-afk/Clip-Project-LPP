@@ -53,35 +53,3 @@ export async function POST(req: Request) {
 }
 
 
-
-// import { parseExcel } from "@/app/src/constants/lib/parsers/excel";
-// import { NextResponse } from "next/server";
-
-// export async function POST(req: Request) {
-//   try {
-//     const formData = await req.formData();
-//     const excelFile = formData.get("itemsFile") as File | null;
-
-//     if (!excelFile) {
-//       return NextResponse.json(
-//         { error: "Excel file is required" },
-//         { status: 400 }
-//       );
-//     }
-
-//     const itemsJSON = await parseExcel(excelFile);
-
-//     // 🔍 TEMP: log parsed Excel output
-//     console.log("Parsed Excel items:", JSON.stringify(itemsJSON, null, 2));
-
-//     return NextResponse.json({
-//       itemsJSON,
-//     });
-//   } catch (error) {
-//     console.error("Parse error:", error);
-//     return NextResponse.json(
-//       { error: "Failed to parse Excel file" },
-//       { status: 500 }
-//     );
-//   }
-// }

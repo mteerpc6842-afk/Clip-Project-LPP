@@ -3,11 +3,15 @@ import { Document, Packer, Table, TableRow, TableCell, Paragraph, TextRun, Width
 
 async function generateWordFile() {
   const specifications = [
-    "True 10-bit Panel, HDR10, HLG, Dolby Vision, peak brightness 1000 nits, 99.9% DCI-P3 coverage",
-    "Multi-layered pixelated support system, adjustable PostureFit SAC lumbar support, haptic feedback",
-    "Dual Intel Xeon Platinum 9500 series, 120 cores per chassis, AI acceleration engine, liquid cooling",
-    "8TB DDR5-5600MT/s Registered ECC SDRAM, 256GB LRDIMM modules, 400GB/s per socket bandwidth"
+    "16GB RAM",
+    "512GB SSD",
+    "Intel i7 CPU",
+    "Adjustable Lumbar Support",
+    "Graphite Frame Color",
+    "27-inch Display",
+    "1080p Resolution",
   ];
+  
 
   const table = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },

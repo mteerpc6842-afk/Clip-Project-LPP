@@ -366,13 +366,20 @@ export default function SearchFilter() {
     setFilters({ ...filters, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     // log input values (to be sent to backend later)
     console.log("Search Filters:", filters);
   
     // later this will be API response
-    setItems(dummyItems);
-    setSpecifications(dummySpecifications);
+    const result = await fetch('/api/insertData',{
+      method:'GET'
+    })
+    // setItems(dummyItems);
+    // setSpecifications(dummySpecifications);
+    const data = await result.json()
+    // const { itemsJSONOutput,specificationsJSONOutput}=data.data
+    setItems(data.itemsJSONOutput)
+    setSpecifications(data.specificationsJSONOutput)
   
     router.push("/search/result");
   };

@@ -139,7 +139,7 @@ export default function NewRecordByInterface({
 
   /* -------------------- JSON OUTPUT -------------------- */
 
-  const generateAndLogJSON = () => {
+  const generateAndLogJSON = async () => {
     const itemsJSONOutput = items.map((item) => ({
       project_name: projectName,
       date,
@@ -153,6 +153,7 @@ export default function NewRecordByInterface({
       currency: item.currency,
     }));
 
+
     const specificationsJSONOutput = items.flatMap((item) =>
       item.specifications
         .filter((s) => s.value.trim() !== "")
@@ -164,6 +165,16 @@ export default function NewRecordByInterface({
 
     console.log(itemsJSONOutput);
     console.log(specificationsJSONOutput);
+
+    const result = await fetch('/api/insertData',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body:JSON.stringify({itemsJSONOutput,specificationsJSONOutput})
+    })
+    const data = await result.json()
+    console.log(data)
   };
 
   /* -------------------- UI -------------------- */
