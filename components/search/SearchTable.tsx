@@ -2,28 +2,19 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { TableItem } from "@/app/src/constants/resultTable";
 
-type TableItem = {
-  item_name: string;
-  make: string;
-  model: string;
-  category: string;
-  price: number;
-  quantity: number;
-  currency: string;
-  specifications: { value: string }[];
-};
 
 type ItemsTableProps = {
   items: TableItem[];
 };
 
 const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
-  const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
+  const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set());
 
-  const toggleRow = (itemName: string) => {
+  const toggleRow = (itemId: number) => {
     const newSet = new Set(expandedRows);
-    newSet.has(itemName) ? newSet.delete(itemName) : newSet.add(itemName);
+    newSet.has(itemId) ? newSet.delete(itemId) : newSet.add(itemId);
     setExpandedRows(newSet);
   };
 
@@ -60,7 +51,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
 
           <tbody>
             {items.map((item, idx) => (
-              <React.Fragment key={item.item_name}>
+              <React.Fragment key={item.item_id}>
                 <tr
                   className={`border-b border-gray-200 ${
                     idx % 2 === 0 ? "bg-white" : "bg-gray-50"
@@ -68,11 +59,11 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
                 >
                   <td
                     className="px-3 py-4 text-center cursor-pointer"
-                    onClick={() => toggleRow(item.item_name)}
+                    onClick={() => toggleRow(item.item_id)}
                   >
                     <Image
                       src={
-                        expandedRows.has(item.item_name)
+                        expandedRows.has(item.item_id)
                           ? "/svg/minimise.svg"
                           : "/svg/expand.svg"
                       }
@@ -105,7 +96,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
                   </td>
                 </tr>
 
-                {expandedRows.has(item.item_name) && (
+                {expandedRows.has(item.item_id) && (
                   <tr>
                     <td colSpan={8} className="bg-gray-50 px-4 py-3">
                       <div className="max-h-[50vh] overflow-y-auto border-l-2 border-blue-200 pl-4 pr-2">

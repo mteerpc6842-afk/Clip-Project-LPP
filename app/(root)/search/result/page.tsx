@@ -3,24 +3,11 @@
 import { useMemo, useState } from "react";
 import { useSearch } from "@/app/src/context/SearchContext";
 import ItemsTable from "@/components/search/SearchTable";
-import { ItemsJSON, SpecificationsJSON } from "@/app/src/constants/insertbyInterface";
-
-type TableItem = {
-  project_name: string;
-  date: string;
-  vendor_name: string;
-  item_name: string;
-  make: string;
-  model: string;
-  category: string;
-  price: number;
-  quantity: number;
-  currency: string;
-  specifications: { value: string }[];
-};
+import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
+import { TableItem } from "@/app/src/constants/resultTable";
 
 export default function ResultsPage() {
-  const { items, specifications } = useSearch();
+  const { items: itemsJSON, specifications: specificationsJSON } = useSearch();
 
   const [filters, setFilters] = useState({
     item_name: "",
@@ -36,40 +23,40 @@ export default function ResultsPage() {
   };
 
   const filteredItems: TableItem[] = useMemo(() => {
-    return items
+    // Map specifications by item_id
+
+    
+    const specMap: Record<number, SpecificationsJSON> = {};
+    for (const spec of specificationsJSON) {
+      if (!spec.item_id) continue;
+      if (!specMap[spec.item_id]) specMap[spec.item_id] = [];
+      specMap[spec.item_id].push(spec);
+    }
+  
+    return itemsJSON
+      // Make sure item_id is defined
+      .filter((item) => item.item_id !== undefined)
       .filter((item) => {
+        const itemSpecs = specMap[item.item_id!] ?? [];
         const matchesItemName =
           !filters.item_name ||
           item.item_name.toLowerCase().includes(filters.item_name.toLowerCase());
-
         const matchesProject =
           !filters.project_name ||
-          item.project_name
-            .toLowerCase()
-            .includes(filters.project_name.toLowerCase());
-
+          item.project_name.toLowerCase().includes(filters.project_name.toLowerCase());
         const matchesMake =
-          !filters.make ||
-          item.make.toLowerCase().includes(filters.make.toLowerCase());
-
+          !filters.make || item.make.toLowerCase().includes(filters.make.toLowerCase());
         const matchesModel =
-          !filters.model ||
-          item.model.toLowerCase().includes(filters.model.toLowerCase());
-
+          !filters.model || item.model.toLowerCase().includes(filters.model.toLowerCase());
         const matchesCategory =
           !filters.category ||
           item.category.toLowerCase().includes(filters.category.toLowerCase());
-
         const matchesSpecification =
           !filters.specification ||
-          specifications.some(
-            (spec) =>
-              spec.item_name === item.item_name &&
-              spec.specification
-                .toLowerCase()
-                .includes(filters.specification.toLowerCase())
+          itemSpecs.some((spec) =>
+            spec.specification.toLowerCase().includes(filters.specification.toLowerCase())
           );
-
+  
         return (
           matchesItemName &&
           matchesProject &&
@@ -80,6 +67,7 @@ export default function ResultsPage() {
         );
       })
       .map((item) => ({
+        item_id: item.item_id!, // safe because of previous filter
         project_name: item.project_name,
         date: item.date,
         vendor_name: item.vendor_name,
@@ -90,18 +78,18 @@ export default function ResultsPage() {
         price: item.price,
         quantity: item.quantity,
         currency: item.currency,
-        specifications: specifications
-          .filter((spec) => spec.item_name === item.item_name)
-          .map((spec) => ({ value: spec.specification })),
+        specifications: specMap[item.item_id!]?.map((spec) => ({
+          value: spec.specification,
+        })) ?? [],
       }));
-  }, [items, specifications, filters]);
-
+  }, [itemsJSON, specificationsJSON, filters]);
+  
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-blue-700">Search Results</h1>
         <p className="text-gray-600">
-          Showing {filteredItems.length} of {items.length} records
+          Showing {filteredItems.length} of {itemsJSON.length} records
         </p>
       </div>
 

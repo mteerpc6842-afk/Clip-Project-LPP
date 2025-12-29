@@ -1,39 +1,29 @@
-import {prisma} from '../../src/lib/prisma'
+import { prisma } from '../../src/lib/prisma';
 import { NextResponse } from 'next/server';
-import { ItemsJSON,SpecificationsJSON } from '@/app/src/constants/insertbyInterface';
+import { ItemsJSON, SpecificationsJSON } from '@/app/src/constants/insertbyInterface';
 
 export type InsertDataRequestBody = {
-    itemsJSONOutput: ItemsJSON;
-    specificationsJSONOutput: SpecificationsJSON;
-  };
-  
+  itemsJSONOutput: ItemsJSON;
+  specificationsJSONOutput: SpecificationsJSON;
+};
 
 export async function POST(req: Request) {
   try {
     const body: InsertDataRequestBody = await req.json();
-
     const { itemsJSONOutput, specificationsJSONOutput } = body;
-    console.log(body)
-
-    /* -------------------- */
-    /* Group specifications by item_name */
-    /* -------------------- */
 
     const specMap: Record<string, string[]> = {};
 
     for (const spec of specificationsJSONOutput) {
-      if (!specMap[spec.item_name]) {
-        specMap[spec.item_name] = [];
-      }
-      specMap[spec.item_name].push(spec.specification);
+      const key = spec.item_name ?? '';
+      if (!key) continue;
+      if (!specMap[key]) specMap[key] = [];
+      specMap[key].push(spec.specification);
     }
-
-    /* -------------------- */
-    /* Transaction insert */
-    /* -------------------- */
 
     await prisma.$transaction(async (tx) => {
       for (const item of itemsJSONOutput) {
+        const itemKey = item.item_name ?? '';
         await tx.product.create({
           data: {
             project_name: item.project_name,
@@ -47,39 +37,24 @@ export async function POST(req: Request) {
             quantity: item.quantity,
             currency: item.currency,
             specifications: {
-              create: (specMap[item.item_name] ?? []).map(
-                (specification) => ({
-                  specification,
-                })
-              ),
+              create: (specMap[itemKey] ?? []).map((specification) => ({
+                specification,
+              })),
             },
           },
         });
       }
     });
 
-    return NextResponse.json(
-      { message: 'Data inserted successfully' },
-      { status: 200 }
-    );
+    return NextResponse.json({ message: 'Data inserted successfully' }, { status: 200 });
   } catch (error) {
     console.error('[INSERT_DATA_ERROR]', error);
-    return NextResponse.json(
-      { error: 'Failed to insert data' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to insert data' }, { status: 500 });
   }
 }
 
-
-
-
 export async function GET() {
   try {
-    /* -------------------- */
-    /* Fetch products with specifications */
-    /* -------------------- */
-
     const products = await prisma.product.findMany({
       include: {
         specifications: true,
@@ -89,11 +64,8 @@ export async function GET() {
       },
     });
 
-    /* -------------------- */
-    /* Transform to required JSON shape */
-    /* -------------------- */
-
     const itemsJSONOutput: ItemsJSON = products.map((product) => ({
+      item_id: product.id, // ✅ include id
       project_name: product.project_name,
       date: product.purchase_date.toISOString().split('T')[0],
       vendor_name: product.vendor_name ?? '',
@@ -109,14 +81,12 @@ export async function GET() {
     const specificationsJSONOutput: SpecificationsJSON = products.flatMap(
       (product) =>
         product.specifications.map((spec) => ({
-          item_name: product.item_name,
+          spec_id: spec.id, // ✅ include id
+          item_id: product.id, // ✅ link to product
+          item_name: product.item_name ?? undefined,
           specification: spec.specification,
         }))
     );
-
-    /* -------------------- */
-    /* Response */
-    /* -------------------- */
 
     return NextResponse.json(
       {
@@ -127,9 +97,6 @@ export async function GET() {
     );
   } catch (error) {
     console.error('[GET_INSERT_DATA_ERROR]', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch data' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to fetch data' }, { status: 500 });
   }
 }

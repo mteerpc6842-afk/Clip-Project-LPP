@@ -1,8 +1,9 @@
 // app/utils/indexedDB.ts
-import { ItemsJSON, SpecificationsJSON } from "@/app/src/constants/insertbyInterface";
+import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
 
 // Define a type for a record stored in IndexedDB
 export type IndexedRecord = {
+  spec_id?: number;
   id?: number; // auto-incremented key
   items: ItemsJSON;
   specs: SpecificationsJSON;

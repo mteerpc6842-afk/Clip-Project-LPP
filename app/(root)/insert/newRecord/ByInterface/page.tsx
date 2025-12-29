@@ -17,7 +17,9 @@ export default function NewRecordByInterface({
   itemsJSON,
   specificationsJSON,
 }: Props) {
-  const isEditMode = Boolean(itemsJSON && itemsJSON.length > 0);
+  const isEditMode = itemsJSON?.some(item => !!item.item_id) ?? false;
+
+  /* -------------------- INITIAL STATE -------------------- */
 
   const initialState = useMemo(() => {
     if (!itemsJSON || itemsJSON.length === 0) {
@@ -34,6 +36,7 @@ export default function NewRecordByInterface({
       date: itemsJSON[0].date,
       vendorName: itemsJSON[0].vendor_name,
       items: itemsJSON.map((item) => ({
+        item_id: item.item_id,
         item_name: item.item_name,
         make: item.make,
         model: item.model,
@@ -43,8 +46,16 @@ export default function NewRecordByInterface({
         currency: item.currency,
         specifications:
           specificationsJSON
-            ?.filter((s) => s.item_name === item.item_name)
-            .map((s) => ({ value: s.specification })) || [],
+            ?.filter((s) =>
+              item.item_id
+                ? s.item_id === item.item_id // ✅ EDIT MODE
+                : s.item_name === item.item_name // ⚠️ CREATE MODE
+            )
+            .map((s) => ({
+              spec_id: s.spec_id,
+              item_id: s.item_id,
+              value: s.specification,
+            })) || [],
       })),
     };
   }, [itemsJSON, specificationsJSON]);
@@ -131,16 +142,17 @@ export default function NewRecordByInterface({
     setItems((prev) => {
       const next = [...prev];
       const specs = [...next[itemIndex].specifications];
-      specs[specIndex] = { value };
+      specs[specIndex] = { ...specs[specIndex], value };
       next[itemIndex] = { ...next[itemIndex], specifications: specs };
       return next;
     });
   };
 
-  /* -------------------- JSON OUTPUT -------------------- */
+  /* -------------------- SUBMIT -------------------- */
 
   const generateAndLogJSON = async () => {
-    const itemsJSONOutput = items.map((item) => ({
+    const itemsJSONOutput: ItemsJSON = items.map((item) => ({
+      item_id: item.item_id,
       project_name: projectName,
       date,
       vendor_name: vendorName,
@@ -153,28 +165,26 @@ export default function NewRecordByInterface({
       currency: item.currency,
     }));
 
-
-    const specificationsJSONOutput = items.flatMap((item) =>
-      item.specifications
-        .filter((s) => s.value.trim() !== "")
-        .map((s) => ({
-          item_name: item.item_name,
-          specification: s.value,
-        }))
+    const specificationsJSONOutput: SpecificationsJSON = items.flatMap(
+      (item) =>
+        item.specifications
+          .filter((s) => s.value.trim() !== "")
+          .map((s) => ({
+            spec_id: s.spec_id,
+            item_id: item.item_id,
+            item_name: item.item_id ? undefined : item.item_name, // ✅ KEY FIX
+            specification: s.value,
+          }))
     );
 
-    console.log(itemsJSONOutput);
-    console.log(specificationsJSONOutput);
-
-    const result = await fetch('/api/insertData',{
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json'
-      },
-      body:JSON.stringify({itemsJSONOutput,specificationsJSONOutput})
-    })
-    const data = await result.json()
-    console.log(data)
+    await fetch(isEditMode ? "/api/updateData" : "/api/insertData", {
+      method: isEditMode ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        itemsJSONOutput,
+        specificationsJSONOutput,
+      }),
+    });
   };
 
   /* -------------------- UI -------------------- */
@@ -187,9 +197,9 @@ export default function NewRecordByInterface({
         </h1>
 
         <div className="rounded-3xl bg-white/50 backdrop-blur-xl border p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Input label="Project Name" value={projectName} onChange={setProjectName} disabled={isEditMode} />
-          <Input label="Date" type="date" value={date} onChange={setDate} disabled={isEditMode} />
-          <Input label="Vendor Name" value={vendorName} onChange={setVendorName} disabled={isEditMode} />
+          <Input label="Project Name" value={projectName} onChange={setProjectName}  />
+          <Input label="Date" type="date" value={date} onChange={setDate}  />
+          <Input label="Vendor Name" value={vendorName} onChange={setVendorName}  />
         </div>
 
         <div className="space-y-10">
@@ -198,25 +208,12 @@ export default function NewRecordByInterface({
               <div className="flex justify-between items-center gap-4">
                 <h2 className="text-lg font-medium">
                   Item {itemIndex + 1}
-                  {collapsed[itemIndex] && item.item_name && (
-                    <span className="ml-2 text-sm text-gray-500">
-                      — {item.item_name}
-                    </span>
-                  )}
                 </h2>
-
                 <div className="flex gap-4">
-                  <button
-                    onClick={() => toggleCollapse(itemIndex)}
-                    className="text-sm text-emerald-600 hover:underline"
-                  >
+                  <button onClick={() => toggleCollapse(itemIndex)} className="text-sm text-emerald-600 hover:underline">
                     {collapsed[itemIndex] ? "Expand" : "Minimize"}
                   </button>
-
-                  <button
-                    onClick={() => removeItem(itemIndex)}
-                    className="text-sm text-rose-600 hover:underline"
-                  >
+                  <button onClick={() => removeItem(itemIndex)} className="text-sm text-rose-600 hover:underline">
                     Remove Item
                   </button>
                 </div>
@@ -236,19 +233,14 @@ export default function NewRecordByInterface({
 
                   <div className="space-y-4">
                     {item.specifications.map((spec, specIndex) => (
-                      <div key={specIndex} className="space-y-2">
+                      <div key={specIndex}>
                         <textarea
                           value={spec.value}
                           onChange={(e) =>
                             updateSpecification(itemIndex, specIndex, e.target.value)
                           }
-                          rows={5}
-                          className="w-full resize-none rounded-xl border px-4 py-3"
-                          onInput={(e) => {
-                            const el = e.currentTarget;
-                            el.style.height = "auto";
-                            el.style.height = `${el.scrollHeight}px`;
-                          }}
+                          rows={4}
+                          className="w-full rounded-xl border px-4 py-3"
                         />
                         <button
                           onClick={() => removeSpecification(itemIndex, specIndex)}
@@ -258,11 +250,7 @@ export default function NewRecordByInterface({
                         </button>
                       </div>
                     ))}
-
-                    <button
-                      onClick={() => addSpecification(itemIndex)}
-                      className="text-emerald-600"
-                    >
+                    <button onClick={() => addSpecification(itemIndex)} className="text-emerald-600">
                       + Add Specification
                     </button>
                   </div>
@@ -277,7 +265,7 @@ export default function NewRecordByInterface({
             + Add Item
           </button>
           <button onClick={generateAndLogJSON} className="rounded-2xl bg-slate-800 px-8 py-3 text-white">
-            Generate & Log JSON
+            Save
           </button>
         </div>
       </div>
@@ -285,7 +273,7 @@ export default function NewRecordByInterface({
   );
 }
 
-/* -------------------- INPUT COMPONENT -------------------- */
+/* -------------------- INPUT -------------------- */
 
 function Input({
   label,
