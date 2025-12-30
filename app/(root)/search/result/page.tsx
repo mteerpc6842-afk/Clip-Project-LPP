@@ -144,7 +144,7 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      <ItemsTable items={filteredItems} />
+      <ItemsTable items={filteredItems}  specificationQuery={filters.specification} />
     </div>
   );
 }

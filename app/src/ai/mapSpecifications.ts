@@ -4,22 +4,6 @@ import { callOllama } from "./OllamaClient";
 import { buildSpecificationPrompt } from "./promptBuilder";
 import { SpecificationsJSON } from "@/app/src/constants/insertbyInterface";
 
-// export async function mapSpecificationsWithAI(
-//   itemNames: string[],
-//   rawSpecifications: string[]
-// ): Promise<SpecificationsJSON> {
-//   const prompt = buildSpecificationPrompt(itemNames, rawSpecifications);
-//   console.log("Prompt sent to llm", prompt)
-//   const response = await callOllama(prompt);
-
-//   try {
-//     return JSON.parse(response) as SpecificationsJSON;
-//   } catch (error) {
-//     console.error("Invalid JSON from LLM:", response);
-//     throw new Error("LLM returned invalid JSON");
-//   }
-// }
-
 
 
 function extractJSON(text: string): string {

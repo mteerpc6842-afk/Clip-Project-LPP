@@ -1,34 +1,3 @@
-// export function buildSpecificationPrompt(
-//     itemNames: string[],
-//     rawSpecifications: string[]
-//   ): string {
-//     return `
-//   You are given a list of item names and a list of raw specification texts.
-  
-//   Your task:
-//   - Match each specification to the MOST RELEVANT item
-//   - Do NOT invent item names
-//   - Use ONLY the provided item names
-//   - If unsure, skip the specification
-  
-//   Return ONLY valid JSON in this exact format:
-//   [
-//     {
-//       "item_name": "string",
-//       "specification": "string"
-//     }
-//   ]
-  
-//   Item Names:
-//   ${itemNames.map((name) => `- ${name}`).join("\n")}
-  
-//   Raw Specifications:
-//   ${rawSpecifications.map((s, i) => `${i + 1}. ${s}`).join("\n\n")}
-//   `;
-//   }
-  
-
-
 export function buildSpecificationPrompt(
   itemNames: string[],
   rawSpecifications: string[]

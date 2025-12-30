@@ -27,26 +27,30 @@ export default function SearchFilter() {
   };
 
   const handleSubmit = async () => {
-    // log input values (to be sent to backend later)
-    console.log("Search Filters:", filters);
+    const params = new URLSearchParams();
   
-    // later this will be API response
-    const result = await fetch('/api/insertData',{
-      method:'GET'
-    })
-    // setItems(dummyItems);
-    // setSpecifications(dummySpecifications);
-    const data = await result.json()
-    // const { itemsJSONOutput,specificationsJSONOutput}=data.data
-    setItems(data.itemsJSONOutput)
-    setSpecifications(data.specificationsJSONOutput)
-
+    Object.entries(filters).forEach(([key, value]) => {
+      if (value.trim() !== "") {
+        params.append(key, value);
+      }
+    });
+  
+    const result = await fetch(`/api/insertData?${params.toString()}`, {
+      method: "GET",
+    });
+  
+    const data = await result.json();
+  
+    setItems(data.itemsJSONOutput);
+    setSpecifications(data.specificationsJSONOutput);
+  
     if (isUpdate) {
       router.push("/insert/update/pickRecord");
     } else {
       router.push("/search/result");
     }
   };
+  
 
 
   return (

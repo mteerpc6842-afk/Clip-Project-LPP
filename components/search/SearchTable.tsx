@@ -7,9 +7,11 @@ import { TableItem } from "@/app/src/constants/resultTable";
 
 type ItemsTableProps = {
   items: TableItem[];
+  specificationQuery: string;
 };
 
-const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
+
+const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) => {
   const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set());
 
   const toggleRow = (itemId: number) => {
@@ -18,6 +20,27 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
     setExpandedRows(newSet);
   };
 
+  const highlightText = (text: string, query: string) => {
+    if (!query) return text;
+
+    const regex = new RegExp(`(${query})`, "gi");
+    const parts = text.split(regex);
+
+    return parts.map((part, index) =>
+      part.toLowerCase() === query.toLowerCase() ? (
+        <mark
+          key={index}
+          className="bg-yellow-200 text-gray-900 rounded px-1"
+        >
+          {part}
+        </mark>
+      ) : (
+        part
+      )
+    );
+  };
+
+ 
   return (
     <div className="p-6">
       <div className="overflow-x-auto">
@@ -103,9 +126,9 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
                         {item.specifications.length > 0 ? (
                           item.specifications.map((spec, i) => (
                             <div key={i} className="mb-3">
-                              <p className="p-3 bg-white rounded shadow-sm break-words text-gray-700">
-                                {spec.value}
-                              </p>
+                               <p className="p-3 bg-white rounded shadow-sm break-words text-gray-700">
+                                  {highlightText(spec.value, specificationQuery)}
+                                </p>
                             </div>
                           ))
                         ) : (
