@@ -114,6 +114,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
               <th className="px-4 py-3 text-right">Price</th>
               <th className="px-4 py-3 text-right">Quantity</th>
               <th className="px-4 py-3 text-left">Currency</th>
+              <th className="px-4 py-3 text-left">GST</th>
               <th className="px-4 py-3 text-center">Actions</th>
             </tr>
           </thead>
@@ -155,6 +156,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
                   <td className="px-4 py-4 text-right">{item.price}</td>
                   <td className="px-4 py-4 text-right">{item.quantity}</td>
                   <td className="px-4 py-4">{item.currency}</td>
+                  <td className="px-4 py-4">{item.gst}</td>
 
                   <td className="px-4 py-4 text-center">
                     <button

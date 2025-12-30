@@ -98,6 +98,7 @@ export async function parseExcel(file: File): Promise<ItemsJSON> {
       category: String(record.category ?? ""),
       price: Number(record.price ?? 0),
       quantity: Number(record.quantity ?? 0),
+      gst:Number((record.gst) ?? 0),
       currency: String(record.currency ?? ""),
     };
   });

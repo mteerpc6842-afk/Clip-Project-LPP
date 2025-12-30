@@ -44,6 +44,7 @@ export default function NewRecordByInterface({
         price: String(item.price),
         quantity: String(item.quantity),
         currency: item.currency,
+        gst:String(item.gst),
         specifications:
           specificationsJSON
             ?.filter((s) =>
@@ -81,6 +82,7 @@ export default function NewRecordByInterface({
         price: "",
         quantity: "",
         currency: "",
+        gst:"",
         specifications: [{ value: "" }],
       },
     ]);
@@ -163,6 +165,7 @@ export default function NewRecordByInterface({
       price: Number(item.price),
       quantity: Number(item.quantity),
       currency: item.currency,
+      gst:Number(item.gst)
     }));
 
     const specificationsJSONOutput: SpecificationsJSON = items.flatMap(
@@ -228,6 +231,7 @@ export default function NewRecordByInterface({
                     <Input label="Category" value={item.category} onChange={(v) => updateItem(itemIndex, "category", v)} />
                     <Input label="Price" value={item.price} onChange={(v) => updateItem(itemIndex, "price", v)} />
                     <Input label="Quantity" value={item.quantity} onChange={(v) => updateItem(itemIndex, "quantity", v)} />
+                    <Input label="GST" value={item.gst} onChange={(v) => updateItem(itemIndex, "gst", v)} />
                     <Input label="Currency" value={item.currency} onChange={(v) => updateItem(itemIndex, "currency", v)} />
                   </div>
 

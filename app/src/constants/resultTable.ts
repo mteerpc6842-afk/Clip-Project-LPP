@@ -10,6 +10,7 @@ export type TableItem = {
   price: number;
   quantity: number;
   currency: string;
+  gst:number;
   specifications: {
     spec_id?: number;   // ✅ ADD THIS
     value: string;
@@ -28,6 +29,7 @@ export type ResultItemsJSON = {
   price: number;
   quantity: number;
   currency: string;
+  gst:number;
 }[];
 
 export type ResultSpecificationsJSON = {

@@ -37,6 +37,7 @@ export async function PUT(req: Request) {
               category: item.category,
               price: item.price,
               quantity: item.quantity,
+              gst:item.gst,
               currency: item.currency,
             },
           });
@@ -53,6 +54,7 @@ export async function PUT(req: Request) {
               category: item.category,
               price: item.price,
               quantity: item.quantity,
+              gst:item.gst,
               currency: item.currency,
             },
           });

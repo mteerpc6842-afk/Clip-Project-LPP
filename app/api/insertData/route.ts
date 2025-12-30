@@ -47,6 +47,7 @@ export async function POST(req: Request) {
             price: item.price,
             quantity: item.quantity,
             currency: item.currency,
+            gst:item.gst,
             specifications: {
               create: (specMap[itemKey] ?? []).map((specification) => ({
                 specification,
@@ -138,6 +139,7 @@ export async function GET(req: Request) {
       category: product.category ?? "",
       price: Number(product.price ?? 0),
       quantity: product.quantity ?? 0,
+      gst: Number(product.gst ?? 0),
       currency: product.currency ?? "",
     }));
 

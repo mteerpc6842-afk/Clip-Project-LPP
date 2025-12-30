@@ -14,6 +14,7 @@ export type Item = {
   price: string;
   quantity: string;
   currency: string;
+  gst:string;
   specifications: Specification[];
 };
 
@@ -31,6 +32,7 @@ export type ItemsJSON = {
   price: number;
   quantity: number;
   currency: string;
+  gst:number
 }[];
 
 export type SpecificationsJSON = {

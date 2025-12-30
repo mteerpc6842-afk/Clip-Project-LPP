@@ -69,6 +69,9 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
               <th className="px-4 py-3 w-32 text-left border-l border-blue-300">
                 Currency
               </th>
+              <th className="px-4 py-3 w-32 text-left border-l border-blue-300">
+                GST
+              </th>
             </tr>
           </thead>
 
@@ -116,6 +119,9 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
                   </td>
                   <td className="px-4 py-4 border-l border-gray-200">
                     {item.currency}
+                  </td>
+                  <td className="px-4 py-4 border-l border-gray-200">
+                    {item.gst}
                   </td>
                 </tr>
 

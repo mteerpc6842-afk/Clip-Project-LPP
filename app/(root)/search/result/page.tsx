@@ -78,6 +78,7 @@ export default function ResultsPage() {
         price: item.price,
         quantity: item.quantity,
         currency: item.currency,
+        gst:item.gst,
         specifications: specMap[item.item_id!]?.map((spec) => ({
           value: spec.specification,
         })) ?? [],

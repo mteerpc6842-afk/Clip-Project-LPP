@@ -26,6 +26,7 @@ model Product {
   price         Decimal?
   quantity      Int?
   currency      String?
+  gst           Int?
   created_at    DateTime        @default(now())
   specifications Specification[]
 }
