@@ -79,7 +79,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
             {items.map((item, idx) => (
               <React.Fragment key={item.item_id}>
                 <tr
-                  className={`border-b border-gray-200 ${
+                  className={`border-b border-gray-600 ${
                     idx % 2 === 0 ? "bg-white" : "bg-gray-50"
                   } hover:bg-gray-100`}
                 >
@@ -99,40 +99,40 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
                     />
                   </td>
 
-                  <td className="px-4 py-4 break-words max-w-[16rem] border-l border-gray-200">
+                  <td className="px-4 py-4 break-words max-w-[16rem] border-l border-gray-600">
                     {item.item_name}
                   </td>
-                  <td className="px-4 py-4 break-words max-w-[12rem] border-l border-gray-200">
+                  <td className="px-4 py-4 break-words max-w-[12rem] border-l border-gray-600">
                     {item.make}
                   </td>
-                  <td className="px-4 py-4 break-words max-w-[12rem] border-l border-gray-200">
+                  <td className="px-4 py-4 break-words max-w-[12rem] border-l border-gray-600">
                     {item.model}
                   </td>
-                  <td className="px-4 py-4 break-words max-w-[8rem] border-l border-gray-200">
+                  <td className="px-4 py-4 break-words max-w-[8rem] border-l border-gray-600">
                     {item.category}
                   </td>
-                  <td className="px-4 py-4 text-right border-l border-gray-200">
+                  <td className="px-4 py-4 text-right border-l border-gray-600">
                     {item.price}
                   </td>
-                  <td className="px-4 py-4 text-right border-l border-gray-200">
+                  <td className="px-4 py-4 text-right border-l border-gray-600">
                     {item.quantity}
                   </td>
-                  <td className="px-4 py-4 border-l border-gray-200">
+                  <td className="px-4 py-4 border-l border-gray-600">
                     {item.currency}
                   </td>
-                  <td className="px-4 py-4 border-l border-gray-200">
+                  <td className="px-4 py-4 border-l border-gray-600">
                     {item.gst}
                   </td>
                 </tr>
 
                 {expandedRows.has(item.item_id) && (
                   <tr>
-                    <td colSpan={8} className="bg-gray-50 px-4 py-3">
+                    <td colSpan={8} className="bg-gray-50 px-4 py-3 whitespace-pre-wrap">
                       <div className="max-h-[50vh] overflow-y-auto border-l-2 border-blue-200 pl-4 pr-2">
                         {item.specifications.length > 0 ? (
                           item.specifications.map((spec, i) => (
-                            <div key={i} className="mb-3">
-                               <p className="p-3 bg-white rounded shadow-sm break-words text-gray-700">
+                            <div key={i} className="mb-3  whitespace-pre-wrap ">
+                               <p className="p-3 bg-white whitespace-pre-wrap rounded shadow-sm break-words text-gray-700">
                                   {highlightText(spec.value, specificationQuery)}
                                 </p>
                             </div>

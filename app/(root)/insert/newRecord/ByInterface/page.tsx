@@ -7,6 +7,8 @@ import {
   ItemsJSON,
   SpecificationsJSON,
 } from "@/app/src/constants/insertbyInterface";
+import { useRouter } from "next/navigation";
+
 
 type Props = {
   itemsJSON?: ItemsJSON;
@@ -30,6 +32,8 @@ export default function NewRecordByInterface({
         items: [] as Item[],
       };
     }
+
+  
 
     return {
       projectName: itemsJSON[0].project_name,
@@ -68,6 +72,19 @@ export default function NewRecordByInterface({
   const [collapsed, setCollapsed] = useState<boolean[]>(
     initialState.items.map(() => false)
   );
+  const router = useRouter();
+
+const [isSubmitting, setIsSubmitting] = useState(false);
+const [modal, setModal] = useState<{
+  open: boolean;
+  success: boolean;
+  message: string;
+}>({
+  open: false,
+  success: false,
+  message: "",
+});
+
 
   /* -------------------- ITEM HANDLERS -------------------- */
 
@@ -153,42 +170,75 @@ export default function NewRecordByInterface({
   /* -------------------- SUBMIT -------------------- */
 
   const generateAndLogJSON = async () => {
-    const itemsJSONOutput: ItemsJSON = items.map((item) => ({
-      item_id: item.item_id,
-      project_name: projectName,
-      date,
-      vendor_name: vendorName,
-      item_name: item.item_name,
-      make: item.make,
-      model: item.model,
-      category: item.category,
-      price: Number(item.price),
-      quantity: Number(item.quantity),
-      currency: item.currency,
-      gst:Number(item.gst)
-    }));
-
-    const specificationsJSONOutput: SpecificationsJSON = items.flatMap(
-      (item) =>
-        item.specifications
-          .filter((s) => s.value.trim() !== "")
-          .map((s) => ({
-            spec_id: s.spec_id,
-            item_id: item.item_id,
-            item_name: item.item_id ? undefined : item.item_name, // ✅ KEY FIX
-            specification: s.value,
-          }))
-    );
-
-    await fetch(isEditMode ? "/api/updateData" : "/api/insertData", {
-      method: isEditMode ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        itemsJSONOutput,
-        specificationsJSONOutput,
-      }),
-    });
+    try {
+      setIsSubmitting(true);
+  
+      const itemsJSONOutput: ItemsJSON = items.map((item) => ({
+        item_id: item.item_id,
+        project_name: projectName,
+        date,
+        vendor_name: vendorName,
+        item_name: item.item_name,
+        make: item.make,
+        model: item.model,
+        category: item.category,
+        price: Number(item.price),
+        quantity: item.quantity,
+        currency: item.currency,
+        gst: Number(item.gst),
+      }));
+  
+      const specificationsJSONOutput: SpecificationsJSON = items.flatMap(
+        (item) =>
+          item.specifications
+            .filter((s) => s.value.trim() !== "")
+            .map((s) => ({
+              spec_id: s.spec_id,
+              item_id: item.item_id,
+              item_name: item.item_id ? undefined : item.item_name,
+              specification: s.value,
+            }))
+      );
+  
+      const res = await fetch(
+        isEditMode ? "/api/updateData" : "/api/insertData",
+        {
+          method: isEditMode ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            itemsJSONOutput,
+            specificationsJSONOutput,
+          }),
+        }
+      );
+  
+      if (!res.ok) {
+        throw new Error("Failed to save record");
+      }
+  
+      setModal({
+        open: true,
+        success: true,
+        message: isEditMode
+          ? "Record updated successfully!"
+          : "Record inserted successfully!",
+      });
+  
+      // redirect after short delay
+      setTimeout(() => {
+        router.push("/");
+      }, 2000);
+    } catch (err) {
+      setModal({
+        open: true,
+        success: false,
+        message: "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+  
 
   /* -------------------- UI -------------------- */
 
@@ -268,11 +318,47 @@ export default function NewRecordByInterface({
           <button onClick={addNewItem} className="rounded-2xl bg-emerald-600 px-8 py-3 text-white">
             + Add Item
           </button>
-          <button onClick={generateAndLogJSON} className="rounded-2xl bg-slate-800 px-8 py-3 text-white">
-            Save
-          </button>
+          <button
+  onClick={generateAndLogJSON}
+  disabled={isSubmitting}
+  className={`rounded-2xl px-8 py-3 text-white flex items-center gap-3
+    ${isSubmitting ? "bg-slate-400 cursor-not-allowed" : "bg-slate-800"}
+  `}
+>
+  {isSubmitting && (
+    <span className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+  )}
+  {isSubmitting ? "Saving..." : "Save"}
+</button>
+
         </div>
       </div>
+
+      {modal.open && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+    <div className="bg-white rounded-2xl p-8 w-full max-w-md text-center space-y-4 shadow-xl">
+      <h2
+        className={`text-2xl font-semibold ${
+          modal.success ? "text-emerald-600" : "text-rose-600"
+        }`}
+      >
+        {modal.success ? "Success" : "Error"}
+      </h2>
+
+      <p className="text-gray-700">{modal.message}</p>
+
+      {!modal.success && (
+        <button
+          onClick={() => setModal({ ...modal, open: false })}
+          className="mt-4 rounded-xl bg-slate-800 px-6 py-2 text-white"
+        >
+          Close
+        </button>
+      )}
+    </div>
+  </div>
+)}
+
     </div>
   );
 }

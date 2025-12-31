@@ -8,7 +8,7 @@ export type TableItem = {
   model: string;
   category: string;
   price: number;
-  quantity: number;
+  quantity: string;
   currency: string;
   gst:number;
   specifications: {
@@ -27,7 +27,7 @@ export type ResultItemsJSON = {
   model: string;
   category: string;
   price: number;
-  quantity: number;
+  quantity: string;
   currency: string;
   gst:number;
 }[];

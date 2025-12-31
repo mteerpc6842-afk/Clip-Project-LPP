@@ -26,7 +26,7 @@ function Insert() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Update Record (dim & disabled when new is selected) */}
             <Link
-              href="/insert/update"
+              href="/update"
               aria-disabled={showNewOptions}
               tabIndex={showNewOptions ? -1 : 0}
               className={`rounded-2xl border border-white/40 backdrop-blur-md p-8 text-left transition-all

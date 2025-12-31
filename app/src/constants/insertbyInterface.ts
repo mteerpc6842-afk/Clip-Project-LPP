@@ -30,7 +30,7 @@ export type ItemsJSON = {
   model: string;
   category: string;
   price: number;
-  quantity: number;
+  quantity: string;
   currency: string;
   gst:number
 }[];

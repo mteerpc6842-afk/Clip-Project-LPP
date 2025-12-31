@@ -47,7 +47,7 @@ const RecordActionCards = () => {
       </Link>
 
       {/* Search Record Card */}
-      <Link href="/search/filtersearch" className="group relative flex-1 rounded-3xl p-8 bg-white backdrop-blur-xl border border-border/40 shadow-[0_10px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_70px_rgba(0,0,0,0.14)] cursor-pointer overflow-hidden">
+      <Link href="/search" className="group relative flex-1 rounded-3xl p-8 bg-white backdrop-blur-xl border border-border/40 shadow-[0_10px_40px_rgba(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_30px_70px_rgba(0,0,0,0.14)] cursor-pointer overflow-hidden">
         {/* Accent line */}
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-indian-green via-indian-green-light to-indian-green" />
 

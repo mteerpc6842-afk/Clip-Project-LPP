@@ -24,7 +24,7 @@ model Product {
   model         String?
   category      String?
   price         Decimal?
-  quantity      Int?
+  quantity      String?
   currency      String?
   gst           Int?
   created_at    DateTime        @default(now())

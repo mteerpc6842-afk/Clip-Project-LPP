@@ -9,7 +9,7 @@ export default function SearchFilter() {
   const router = useRouter();
   const pathname = usePathname();
   const { setItems, setSpecifications } = useSearch();
-  const isUpdate = pathname?.endsWith("update") ?? false;
+  const isUpdate = pathname?.endsWith("productUpdate") ?? false;
 
   const [filters, setFilters] = useState({
     item_name: "",
@@ -45,7 +45,7 @@ export default function SearchFilter() {
     setSpecifications(data.specificationsJSONOutput);
   
     if (isUpdate) {
-      router.push("/insert/update/pickRecord");
+      router.push("/update/productUpdate/pickRecord");
     } else {
       router.push("/search/result");
     }
@@ -54,15 +54,20 @@ export default function SearchFilter() {
 
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-blue-100 to-blue-50 flex items-center justify-center p-6">
-      <div className="bg-white rounded-xl shadow-lg p-8 max-w-3xl w-full">
-        <h1 className="text-3xl font-bold text-blue-700 mb-6 text-center">
-          {isUpdate
-            ? "Search record to select for update"
-            : "Search Products"}
-        </h1>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-sky-100 to-indigo-100 px-6">
+      <div className="relative w-full max-w-4xl">
+        {/* Soft glow */}
+        <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-400 via-sky-400 to-indigo-400 opacity-30 blur-2xl" />
+  
+        {/* Main card */}
+        <div className="relative bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-10">
+          <h1 className="mb-8 text-center text-4xl font-extrabold bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent">
+            {isUpdate
+              ? "Search Record to Select for Update"
+              : "Search Products"}
+          </h1>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
             name="item_name"
             placeholder="Item Name"
@@ -106,16 +111,21 @@ export default function SearchFilter() {
             className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
           />
         </div>
-
-        <div className="mt-6 text-center">
-          <button
-            onClick={handleSubmit}
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
-          >
-            Search
-          </button>
+  
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={handleSubmit}
+              className="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-10 py-4 font-semibold text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl"
+            >
+              <span className="absolute inset-0 bg-white/20 opacity-0 transition group-hover:opacity-100" />
+              <span className="relative">Search</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
+  
 }
+
+        
