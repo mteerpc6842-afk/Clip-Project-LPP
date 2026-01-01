@@ -14,11 +14,11 @@ export default function UploadPage() {
     }
 
     const formData = new FormData();
-    formData.append("itemsFile", excelFile);
-    formData.append("specsFile", wordFile);
+    formData.append("leaseCircuitItemsFile", excelFile);
+    formData.append("leaseCircuitSpecsFile", wordFile);
 
     try {
-      const res = await fetch("/api/parseData", {
+      const res = await fetch("/api/leaseCircuit/parseExcelData", {
         method: "POST",
         body: formData,
       });
@@ -48,7 +48,7 @@ export default function UploadPage() {
           <label className="block mb-1 font-medium">Word File</label>
           <input
             type="file"
-            accept=".docx"
+            accept=".xlsx"
             onChange={(e) => setWordFile(e.target.files?.[0] ?? null)}
           />
         </div>

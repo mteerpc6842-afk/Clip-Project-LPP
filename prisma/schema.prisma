@@ -39,3 +39,39 @@ model Specification {
 
   product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
 }
+
+
+model LeaseCircuit {
+  id                        Int       @id @default(autoincrement())
+
+  currency                  String?
+  project_name              String
+  date                      DateTime
+
+  vendor_name               String?
+  from_location             String?
+  to_location               String
+
+  bandwidth                  String?
+  no_of_circuits             String?
+
+  one_time_charges           String?
+  annual_recurring_charges   String?
+  gst                        String?
+  mode_of_tender             String?
+
+  created_at                 DateTime  @default(now())
+
+  specifications             LeaseCircuitSpecification[]
+}
+
+model LeaseCircuitSpecification {
+  id               Int      @id @default(autoincrement())
+  specification    String   @db.LongText
+
+  lease_circuit_id Int
+  created_at       DateTime @default(now())
+
+  leaseCircuit     LeaseCircuit @relation(fields: [lease_circuit_id], references: [id], onDelete: Cascade)
+}
+
