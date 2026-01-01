@@ -14,8 +14,8 @@ interface LeaseCircuitFilters {
 }
 
 export type InsertLeaseCircuitRequestBody = {
-  ItemsJSONOutput: LeaseCircuitItemsJSON;
-  leaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON;
+  itemsJSONOutput: LeaseCircuitItemsJSON;
+  LeaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON;
 };
 
 /* ============================
@@ -25,15 +25,15 @@ export async function POST(req: Request) {
   try {
     const body: InsertLeaseCircuitRequestBody = await req.json();
     const {
-      ItemsJSONOutput,
-      leaseCircuitSpecificationsJSONOutput,
+      itemsJSONOutput,
+      LeaseCircuitSpecificationsJSONOutput,
     } = body;
 
-    console.log(ItemsJSONOutput, leaseCircuitSpecificationsJSONOutput); 
+    console.log(itemsJSONOutput, LeaseCircuitSpecificationsJSONOutput); 
     /** Map specifications by to_location */
     const specMap: Record<string, string[]> = {};
 
-    for (const spec of leaseCircuitSpecificationsJSONOutput) {
+    for (const spec of LeaseCircuitSpecificationsJSONOutput) {
       const key = spec.to_location ?? '';
       if (!key) continue;
 
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     }
 
     await prisma.$transaction(async (tx) => {
-      for (const item of ItemsJSONOutput) {
+      for (const item of itemsJSONOutput) {
         const specsForLocation = specMap[item.to_location ?? ''] ?? [];
 
         await tx.leaseCircuit.create({
@@ -134,7 +134,7 @@ export async function GET(req: Request) {
       },
     });
 
-    const ItemsJSONOutput: LeaseCircuitItemsJSON =
+    const itemsJSONOutput: LeaseCircuitItemsJSON =
       leaseCircuits.map((lc) => ({
         lease_circuit_id: lc.id,
         project_name: lc.project_name,
@@ -153,7 +153,7 @@ export async function GET(req: Request) {
         mode_of_tender: lc.mode_of_tender ?? '',
       }));
 
-    const leaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON =
+    const LeaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON =
       leaseCircuits.flatMap((lc) =>
         lc.specifications.map((spec) => ({
           spec_id: spec.id,
@@ -165,8 +165,8 @@ export async function GET(req: Request) {
 
     return NextResponse.json(
       {
-        ItemsJSONOutput,
-        leaseCircuitSpecificationsJSONOutput,
+        itemsJSONOutput,
+        LeaseCircuitSpecificationsJSONOutput,
       },
       { status: 200 }
     );

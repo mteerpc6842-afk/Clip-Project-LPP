@@ -30,20 +30,18 @@ export async function POST(req: Request) {
       leaseCircuitItemsJSON
     );
 
-    // 2. Parse Lease Circuit Specifications Excel
-    // const leaseCircuitSpecificationsJSON = await parseExcelSpecs(
-    //   leaseCircuitSpecsFile
-    // );
+   
     const rawSpecs = await parseExcelSpecs(leaseCircuitSpecsFile);
 
-// 3. Map specs to each to_location from items
-const leaseCircuitSpecificationsJSON = leaseCircuitItemsJSON.flatMap(
-  (item) =>
-    rawSpecs.map((spec) => ({
-      to_location: item.to_location,
-      specification: spec.specification,
-    }))
-);
+
+
+const firstToLocation = leaseCircuitItemsJSON[0]?.to_location;
+
+const leaseCircuitSpecificationsJSON = rawSpecs.map((spec) => ({
+  to_location: firstToLocation,
+  specification: spec.specification,
+}));
+
     console.log(
       "The raw lease circuit specifications are",
       leaseCircuitSpecificationsJSON
