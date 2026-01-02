@@ -12,18 +12,18 @@ export async function DELETE(req: Request) {
       );
     }
 
-    await prisma.specification.delete({
+    await prisma.leaseCircuitSpecification.delete({
       where: { id: Number(spec_id) },
     });
 
     return NextResponse.json(
-      { message: "Specification deleted successfully" },
+      { message: "Lease circuit specification deleted successfully" },
       { status: 200 }
     );
   } catch (error) {
-    console.error("[DELETE_SPEC_ERROR]", error);
+    console.error("[DELETE_LEASE_CIRCUIT_SPEC_ERROR]", error);
     return NextResponse.json(
-      { error: "Failed to delete specification" },
+      { error: "Failed to delete lease circuit specification" },
       { status: 500 }
     );
   }

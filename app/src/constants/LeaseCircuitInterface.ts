@@ -8,6 +8,7 @@ export type LeaseCircuitSpecification = {
 export type LeaseCircuitItem = {
   item_id?: number;
   currency?: string;
+  user_center?:string;
   from_location?: string;
   to_location: string;
   bandwidth?: string;
@@ -27,6 +28,7 @@ export type LeaseCircuitItemsJSON = {
     date: string;
     from_location?: string;
     to_location: string;
+    user_center?:string;
     bandwidth?: string;
     no_of_circuits?: string;
     one_time_charges?: string;

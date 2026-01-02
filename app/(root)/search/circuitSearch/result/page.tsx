@@ -1,20 +1,27 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSearch } from "@/app/src/context/SearchContext";
-import ItemsTable from "@/components/search/productSearch/SearchTable";
-import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
-import { TableItem } from "@/app/src/constants/resultTable";
+import { useSearch } from "@/app/src/context/circuit/CircuitSearchContext";
+import {
+  LeaseCircuitItemsJSON as ItemsJSON,
+  LeaseCircuitSpecificationsJSON as SpecificationsJSON,
+} from "@/app/src/constants/LeaseCircuitInterface";
+import { LeaseCircuitTableItem as LeaseCircuitItem } from "@/app/src/constants/resultTable";
+import CircuitTable from "@/components/search/circuitSearch/SearchTable";
+
 
 export default function ResultsPage() {
-  const { items: itemsJSON, specifications: specificationsJSON } = useSearch();
+  const {
+    items: itemsJSON = [],
+    specifications: specificationsJSON = [],
+  } = useSearch();
 
   const [filters, setFilters] = useState({
-    item_name: "",
     project_name: "",
-    make: "",
-    model: "",
-    category: "",
+    from_location: "",
+    to_location: "",
+    bandwidth: "",
+    no_of_circuits: "",
     specification: "",
   });
 
@@ -22,69 +29,93 @@ export default function ResultsPage() {
     setFilters({ ...filters, [e.target.name]: e.target.value });
   };
 
-  const filteredItems: TableItem[] = useMemo(() => {
-    // Map specifications by item_id
-
-    
+  const filteredItems: LeaseCircuitItem[] = useMemo(() => {
+    /** Map specifications by item_id */
     const specMap: Record<number, SpecificationsJSON> = {};
+
     for (const spec of specificationsJSON) {
       if (!spec.item_id) continue;
-      if (!specMap[spec.item_id]) specMap[spec.item_id] = [];
+      if (!specMap[spec.item_id]) {
+        specMap[spec.item_id] = [];
+      }
       specMap[spec.item_id].push(spec);
     }
-  
+
     return itemsJSON
-      // Make sure item_id is defined
       .filter((item) => item.item_id !== undefined)
       .filter((item) => {
-        const itemSpecs = specMap[item.item_id!] ?? [];
-        const matchesItemName =
-          !filters.item_name ||
-          item.item_name.toLowerCase().includes(filters.item_name.toLowerCase());
+        const specs = specMap[item.item_id!] ?? [];
+
         const matchesProject =
           !filters.project_name ||
-          item.project_name.toLowerCase().includes(filters.project_name.toLowerCase());
-        const matchesMake =
-          !filters.make || item.make.toLowerCase().includes(filters.make.toLowerCase());
-        const matchesModel =
-          !filters.model || item.model.toLowerCase().includes(filters.model.toLowerCase());
-        const matchesCategory =
-          !filters.category ||
-          item.category.toLowerCase().includes(filters.category.toLowerCase());
+          item.project_name
+            .toLowerCase()
+            .includes(filters.project_name.toLowerCase());
+
+        const matchesFromLocation =
+          !filters.from_location ||
+          item.from_location
+            ?.toLowerCase()
+            .includes(filters.from_location.toLowerCase());
+
+        const matchesToLocation =
+          !filters.to_location ||
+          item.to_location
+            ?.toLowerCase()
+            .includes(filters.to_location.toLowerCase());
+
+        const matchesBandwidth =
+          !filters.bandwidth ||
+          item.bandwidth
+            ?.toLowerCase()
+            .includes(filters.bandwidth.toLowerCase());
+
+        const matchesNoOfCircuits =
+          !filters.no_of_circuits ||
+          item.no_of_circuits
+            ?.toLowerCase()
+            .includes(filters.no_of_circuits.toLowerCase());
+
         const matchesSpecification =
           !filters.specification ||
-          itemSpecs.some((spec) =>
-            spec.specification.toLowerCase().includes(filters.specification.toLowerCase())
+          specs.some((spec) =>
+            spec.specification
+              .toLowerCase()
+              .includes(filters.specification.toLowerCase())
           );
-  
+
         return (
-          matchesItemName &&
           matchesProject &&
-          matchesMake &&
-          matchesModel &&
-          matchesCategory &&
+          matchesFromLocation &&
+          matchesToLocation &&
+          matchesBandwidth &&
+          matchesNoOfCircuits &&
           matchesSpecification
         );
       })
       .map((item) => ({
-        item_id: item.item_id!, // safe because of previous filter
+        item_id: item.item_id!, // ✅ item_id only
         project_name: item.project_name,
+        vendor_name: item.vendor_name?? "",
+        user_center: item.user_center?? "",
         date: item.date,
-        vendor_name: item.vendor_name,
-        item_name: item.item_name,
-        make: item.make,
-        model: item.model,
-        category: item.category,
-        price: item.price,
-        quantity: item.quantity,
-        currency: item.currency,
-        gst:item.gst,
-        specifications: specMap[item.item_id!]?.map((spec) => ({
-          value: spec.specification,
-        })) ?? [],
+        from_location: item.from_location?? "",
+        to_location: item.to_location?? "",
+        bandwidth: item.bandwidth?? "",
+        no_of_circuits: item.no_of_circuits?? "",
+        one_time_charges: item.one_time_charges?? "0",
+        annual_recurring_charges: item.annual_recurring_charges?? "0",
+        gst: item.gst?? "0",
+        mode_of_tender: item.mode_of_tender?? "",
+
+        specifications:
+          specMap[item.item_id!]?.map((spec) => ({
+            spec_id: spec.spec_id,
+            value: spec.specification,
+          })) ?? [],
       }));
   }, [itemsJSON, specificationsJSON, filters]);
-  
+
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="mb-6">
@@ -101,51 +132,51 @@ export default function ResultsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <input
-            name="item_name"
-            placeholder="Item Name"
-            value={filters.item_name}
-            onChange={handleChange}
-            className="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400"
-          />
-          <input
             name="project_name"
             placeholder="Project Name"
             value={filters.project_name}
             onChange={handleChange}
-            className="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400"
+            className="border rounded-lg p-3"
           />
           <input
-            name="make"
-            placeholder="Make"
-            value={filters.make}
+            name="from_location"
+            placeholder="From Location"
+            value={filters.from_location}
             onChange={handleChange}
-            className="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400"
+            className="border rounded-lg p-3"
           />
           <input
-            name="model"
-            placeholder="Model"
-            value={filters.model}
+            name="to_location"
+            placeholder="To Location"
+            value={filters.to_location}
             onChange={handleChange}
-            className="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400"
+            className="border rounded-lg p-3"
           />
           <input
-            name="category"
-            placeholder="Category"
-            value={filters.category}
+            name="bandwidth"
+            placeholder="Bandwidth"
+            value={filters.bandwidth}
             onChange={handleChange}
-            className="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400"
+            className="border rounded-lg p-3"
+          />
+          <input
+            name="no_of_circuits"
+            placeholder="No. of Circuits"
+            value={filters.no_of_circuits}
+            onChange={handleChange}
+            className="border rounded-lg p-3"
           />
           <input
             name="specification"
             placeholder="Search in Specifications"
             value={filters.specification}
             onChange={handleChange}
-            className="border rounded-lg p-3 focus:ring-2 focus:ring-blue-400"
+            className="border rounded-lg p-3"
           />
         </div>
       </div>
 
-      <ItemsTable items={filteredItems}  specificationQuery={filters.specification} />
+      <CircuitTable items={filteredItems} specificationQuery={filters.specification} />
     </div>
   );
 }

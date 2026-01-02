@@ -7,6 +7,7 @@ import {
 // Define a type for a record stored in IndexedDB
 export type IndexedRecord = {
   id?: number; // auto-incremented key
+  spec_id?: number;
   items: LeaseCircuitItemsJSON;
   specs: LeaseCircuitSpecificationsJSON;
 };

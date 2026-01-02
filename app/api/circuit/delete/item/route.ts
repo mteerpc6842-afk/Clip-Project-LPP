@@ -13,25 +13,25 @@ export async function DELETE(req: Request) {
     }
 
     await prisma.$transaction(async (tx) => {
-      // Delete specifications first
-      await tx.specification.deleteMany({
-        where: { product_id: Number(item_id) },
+      // Delete lease circuit specifications first
+      await tx.leaseCircuitSpecification.deleteMany({
+        where: { lease_circuit_id: Number(item_id) },
       });
 
-      // Delete item
-      await tx.product.delete({
+      // Delete lease circuit
+      await tx.leaseCircuit.delete({
         where: { id: Number(item_id) },
       });
     });
 
     return NextResponse.json(
-      { message: "Item and specifications deleted successfully" },
+      { message: "Lease circuit and specifications deleted successfully" },
       { status: 200 }
     );
   } catch (error) {
-    console.error("[DELETE_ITEM_ERROR]", error);
+    console.error("[DELETE_LEASE_CIRCUIT_ERROR]", error);
     return NextResponse.json(
-      { error: "Failed to delete item" },
+      { error: "Failed to delete lease circuit" },
       { status: 500 }
     );
   }

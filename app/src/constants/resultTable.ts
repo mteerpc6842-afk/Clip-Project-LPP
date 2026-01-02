@@ -46,17 +46,18 @@ export type ResultSpecificationsJSON = {
 
 //Lease circuit types
 export type LeaseCircuitTableItem = {
-  lease_circuit_id: number;
+  item_id: number;
   project_name: string;
   vendor_name?: string;
+  user_center?: string;
   date: string;
   from_location?: string;
-  to_location?: string;
+  to_location: string;
   bandwidth?: string;
   no_of_circuits?: string;
-  one_time_charges?: number;
-  annual_recurring_charges?: number;
-  gst?: number;
+  one_time_charges?: string;
+  annual_recurring_charges?: string;
+  gst?: string;
   mode_of_tender?: string;
 
   specifications: {
@@ -67,24 +68,25 @@ export type LeaseCircuitTableItem = {
 
 
 export type ResultLeaseCircuitItemsJSON = {
-  lease_circuit_id?: number;
+  item_id?: number;
   project_name: string;
   date: string;
   vendor_name?: string;
+  user_center?: string;
   from_location?: string;
-  to_location?: string;
+  to_location: string;
   bandwidth?: string;
   no_of_circuits?: string;
-  one_time_charges?: number;
-  annual_recurring_charges?: number;
-  gst?: number;
+  one_time_charges?: string;
+  annual_recurring_charges?: string;
+  gst?: string;
   mode_of_tender?: string;
 }[];
 
 
 export type ResultLeaseCircuitSpecificationsJSON = {
   spec_id?: number;
-  lease_circuit_id?: number;
-  to_location?: string;
+  item_id?: number;
+  to_location: string;
   specification: string;
 }[];

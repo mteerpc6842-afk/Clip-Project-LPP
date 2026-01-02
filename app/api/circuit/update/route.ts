@@ -1,87 +1,84 @@
 import { prisma } from "../../../src/lib/prisma";
 import { NextResponse } from "next/server";
 import {
-  ItemsJSON,
-  SpecificationsJSON,
-} from "@/app/src/constants/insertbyInterface";
+  LeaseCircuitItemsJSON,
+  LeaseCircuitSpecificationsJSON,
+} from "@/app/src/constants/LeaseCircuitInterface";
 
-type UpdateDataRequestBody = {
-  itemsJSONOutput: ItemsJSON;
-  specificationsJSONOutput: SpecificationsJSON;
+type UpdateLeaseCircuitRequestBody = {
+  itemsJSONOutput: LeaseCircuitItemsJSON;
+  LeaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON;
 };
-
 
 export async function PUT(req: Request) {
   try {
-    const body: UpdateDataRequestBody = await req.json();
-    const { itemsJSONOutput, specificationsJSONOutput } = body;
-    console.log(itemsJSONOutput)
-    console.log("this was items")
-    console.log(specificationsJSONOutput)
+    const body: UpdateLeaseCircuitRequestBody = await req.json();
+    const { itemsJSONOutput, LeaseCircuitSpecificationsJSONOutput } = body;
 
     await prisma.$transaction(async (tx) => {
       for (const item of itemsJSONOutput) {
-        let productId: number;
+        let leaseCircuitId: number;
 
-        // ---------- PRODUCT ----------
+        // ---------- LEASE CIRCUIT ----------
         if (item.item_id) {
-          const updated = await tx.product.update({
+          const updated = await tx.leaseCircuit.update({
             where: { id: Number(item.item_id) },
             data: {
-              project_name: item.project_name,
-              purchase_date: new Date(item.date),
-              vendor_name: item.vendor_name,
-              user_center: item.user_center,
-              item_name: item.item_name,
-              make: item.make,
-              model: item.model,
-              category: item.category,
-              price: item.price,
-              quantity: item.quantity,
-              gst:item.gst,
               currency: item.currency,
+              project_name: item.project_name,
+              date: new Date(item.date),
+              vendor_name: item.vendor_name,
+              user_center:item.user_center,
+              from_location: item.from_location,
+              to_location: item.to_location,
+              bandwidth: item.bandwidth,
+              no_of_circuits: item.no_of_circuits,
+              one_time_charges: item.one_time_charges,
+              annual_recurring_charges: item.annual_recurring_charges,
+              gst: item.gst,
+              mode_of_tender: item.mode_of_tender,
             },
           });
-          productId = updated.id;
+          leaseCircuitId = updated.id;
         } else {
-          const created = await tx.product.create({
+          const created = await tx.leaseCircuit.create({
             data: {
-              project_name: item.project_name,
-              purchase_date: new Date(item.date),
-              vendor_name: item.vendor_name,
-              item_name: item.item_name,
-              user_center: item.user_center,
-              make: item.make,
-              model: item.model,
-              category: item.category,
-              price: item.price,
-              quantity: item.quantity,
-              gst:item.gst,
               currency: item.currency,
+              project_name: item.project_name,
+              date: new Date(item.date),
+              vendor_name: item.vendor_name,
+              from_location: item.from_location,
+              to_location: item.to_location,
+              user_center:item.user_center,
+              bandwidth: item.bandwidth,
+              no_of_circuits: item.no_of_circuits,
+              one_time_charges: item.one_time_charges,
+              annual_recurring_charges: item.annual_recurring_charges,
+              gst: item.gst,
+              mode_of_tender: item.mode_of_tender,
             },
           });
-          productId = created.id;
+          leaseCircuitId = created.id;
         }
 
         // ---------- SPECIFICATIONS ----------
-        // Filter specs belonging to this item
-        const itemSpecs = specificationsJSONOutput.filter(
-          (s) => s.item_id === item.item_id || s.item_name === item.item_name
+        const itemSpecs = LeaseCircuitSpecificationsJSONOutput.filter(
+          (s) => s.item_id === item.item_id || s.to_location===item.to_location
         );
 
         for (const spec of itemSpecs) {
           if (spec.spec_id) {
-            // Update existing spec
-            await tx.specification.update({
+            await tx.leaseCircuitSpecification.update({
               where: { id: Number(spec.spec_id) },
-              data: { specification: spec.specification },
-            });
-          } else {
-            // Create new spec
-            await tx.specification.create({
               data: {
                 specification: spec.specification,
-                product_id: productId,
+              },
+            });
+          } else {
+            await tx.leaseCircuitSpecification.create({
+              data: {
+                specification: spec.specification,
+                lease_circuit_id: leaseCircuitId,
               },
             });
           }
@@ -90,13 +87,13 @@ export async function PUT(req: Request) {
     });
 
     return NextResponse.json(
-      { message: "Data updated successfully" },
+      { message: "Lease circuit data updated successfully" },
       { status: 200 }
     );
   } catch (error) {
-    console.error("[UPDATE_DATA_ERROR]", error);
+    console.error("[LEASE_CIRCUIT_UPDATE_ERROR]", error);
     return NextResponse.json(
-      { error: "Failed to update data" },
+      { error: "Failed to update lease circuit data" },
       { status: 500 }
     );
   }

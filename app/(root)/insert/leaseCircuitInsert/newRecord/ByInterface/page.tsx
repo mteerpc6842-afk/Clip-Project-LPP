@@ -72,6 +72,7 @@ export default function LeaseCircuitNewRecordByInterface({
         currency: "",
         from_location: "",
         to_location: "",
+        user_center:"",
         bandwidth: "",
         no_of_circuits: "",
         one_time_charges: "",
@@ -147,6 +148,7 @@ const updateSpec = (index: number, value: string) => {
         date,
         vendor_name: vendorName,
         currency: item.currency,
+        user_center:item.user_center,
         from_location: item.from_location,
         to_location: item.to_location,
         bandwidth: item.bandwidth,
@@ -294,6 +296,11 @@ const updateSpec = (index: number, value: string) => {
                     label="To Location"
                     value={item.to_location}
                     onChange={(v) => updateItem(itemIndex, "to_location", v)}
+                  />
+                   <Input
+                    label="User Center"
+                    value={item.user_center ?? ""}
+                    onChange={(v) => updateItem(itemIndex, "user_center", v)}
                   />
                   <Input
                     label="Bandwidth"

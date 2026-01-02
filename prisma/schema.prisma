@@ -17,7 +17,7 @@ datasource db {
 model Product {
   id            Int             @id @default(autoincrement())
   user_center   String?
-  project_name  String
+  project_name  String   @db.MediumText
   purchase_date DateTime
   vendor_name   String?
   item_name     String   @db.MediumText
@@ -46,12 +46,14 @@ model LeaseCircuit {
   id                        Int       @id @default(autoincrement())
 
   currency                  String?
-  project_name              String
+  project_name              String   @db.MediumText
   date                      DateTime
 
   vendor_name               String?
-  from_location             String?
-  to_location               String
+  user_center               String?
+
+  from_location             String?  @db.MediumText
+  to_location               String   @db.MediumText
 
   bandwidth                  String?
   no_of_circuits             String?

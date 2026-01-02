@@ -54,6 +54,7 @@ export async function POST(req: Request) {
             vendor_name: item.vendor_name ?? null,
             from_location: item.from_location ?? null,
             to_location: item.to_location,
+            user_center:item.user_center,
 
             bandwidth: item.bandwidth ?? null,
             no_of_circuits: item.no_of_circuits ?? null,

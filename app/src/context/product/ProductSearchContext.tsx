@@ -6,7 +6,7 @@ import {
   SpecificationsJSON,
 } from "@/app/src/constants/insertbyInterface";
 
-type SearchContextType = {
+type ProductSearchContextType = {
   items: ItemsJSON;
   specifications: SpecificationsJSON;
   setItems: (data: ItemsJSON) => void;
@@ -14,17 +14,17 @@ type SearchContextType = {
   clearSearch: () => void;
 };
 
-const SearchContext = createContext<SearchContextType | undefined>(undefined);
+const ProductSearchContext = createContext<ProductSearchContextType | undefined>(undefined);
 
-export const useSearch = () => {
-  const context = useContext(SearchContext);
+export const useProductSearch = () => {
+  const context = useContext(ProductSearchContext);
   if (!context) {
-    throw new Error("useSearch must be used within a SearchProvider");
+    throw new Error("useProductSearch must be used within a ProductSearchProvider");
   }
   return context;
 };
 
-export const SearchProvider = ({ children }: { children: ReactNode }) => {
+export const ProductSearchProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<ItemsJSON>([]);
   const [specifications, setSpecifications] = useState<SpecificationsJSON>([]);
 
@@ -34,7 +34,7 @@ export const SearchProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <SearchContext.Provider
+    <ProductSearchContext.Provider
       value={{
         items,
         specifications,
@@ -44,6 +44,6 @@ export const SearchProvider = ({ children }: { children: ReactNode }) => {
       }}
     >
       {children}
-    </SearchContext.Provider>
+    </ProductSearchContext.Provider>
   );
 };

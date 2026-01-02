@@ -1,13 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSearch } from "@/app/src/context/SearchContext";
-import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
-import { TableItem } from "@/app/src/constants/resultTable";
+import { useProductSearch } from "@/app/src/context/product/ProductSearchContext";
+import type {
+  ItemsJSON,
+  SpecificationsJSON,
+} from "@/app/src/constants/insertbyInterface";
+import type { TableItem } from "@/app/src/constants/resultTable";
 import ItemsTable from "@/components/update/ProductUpdate/UpdateTable";
 
 export default function ResultsPage() {
-  const { items: itemsJSON, specifications: specificationsJSON } = useSearch();
+  const { items: itemsJSON, specifications: specificationsJSON } =
+    useProductSearch();
 
   const [filters, setFilters] = useState({
     item_name: "",
@@ -19,44 +23,55 @@ export default function ResultsPage() {
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFilters({ ...filters, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFilters((prev) => ({ ...prev, [name]: value }));
   };
 
   const filteredItems: TableItem[] = useMemo(() => {
-    // Map specifications by item_id
-
-    
+    /** Map specifications by item_id */
     const specMap: Record<number, SpecificationsJSON> = {};
+
     for (const spec of specificationsJSON) {
       if (!spec.item_id) continue;
       if (!specMap[spec.item_id]) specMap[spec.item_id] = [];
       specMap[spec.item_id].push(spec);
     }
-  
+
     return itemsJSON
-      // Make sure item_id is defined
       .filter((item) => item.item_id !== undefined)
       .filter((item) => {
         const itemSpecs = specMap[item.item_id!] ?? [];
+
         const matchesItemName =
           !filters.item_name ||
-          item.item_name.toLowerCase().includes(filters.item_name.toLowerCase());
+          item.item_name?.toLowerCase().includes(filters.item_name.toLowerCase());
+
         const matchesProject =
           !filters.project_name ||
-          item.project_name.toLowerCase().includes(filters.project_name.toLowerCase());
+          item.project_name
+            ?.toLowerCase()
+            .includes(filters.project_name.toLowerCase());
+
         const matchesMake =
-          !filters.make || item.make.toLowerCase().includes(filters.make.toLowerCase());
+          !filters.make ||
+          item.make?.toLowerCase().includes(filters.make.toLowerCase());
+
         const matchesModel =
-          !filters.model || item.model.toLowerCase().includes(filters.model.toLowerCase());
+          !filters.model ||
+          item.model?.toLowerCase().includes(filters.model.toLowerCase());
+
         const matchesCategory =
           !filters.category ||
-          item.category.toLowerCase().includes(filters.category.toLowerCase());
+          item.category?.toLowerCase().includes(filters.category.toLowerCase());
+
         const matchesSpecification =
           !filters.specification ||
           itemSpecs.some((spec) =>
-            spec.specification.toLowerCase().includes(filters.specification.toLowerCase())
+            spec.specification
+              ?.toLowerCase()
+              .includes(filters.specification.toLowerCase())
           );
-  
+
         return (
           matchesItemName &&
           matchesProject &&
@@ -67,9 +82,10 @@ export default function ResultsPage() {
         );
       })
       .map((item) => ({
-        item_id: item.item_id!, // safe because of previous filter
+        item_id: item.item_id!,
         project_name: item.project_name,
         date: item.date,
+        user_center: item.user_center,
         vendor_name: item.vendor_name,
         item_name: item.item_name,
         make: item.make,
@@ -78,14 +94,15 @@ export default function ResultsPage() {
         price: item.price,
         quantity: item.quantity,
         currency: item.currency,
-        gst:item.gst,
-        specifications: specMap[item.item_id!]?.map((spec) => ({
-          spec_id: spec.spec_id,  
-          value: spec.specification,
-        })) ?? [],
+        gst: item.gst,
+        specifications:
+          specMap[item.item_id!]?.map((spec) => ({
+            spec_id: spec.spec_id,
+            value: spec.specification,
+          })) ?? [],
       }));
   }, [itemsJSON, specificationsJSON, filters]);
-  
+
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="mb-6">

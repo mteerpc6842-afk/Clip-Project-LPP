@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSearch } from "@/app/src/context/SearchContext";
+import { useProductSearch } from "@/app/src/context/product/ProductSearchContext";
 import ItemsTable from "@/components/search/productSearch/SearchTable";
 import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
 import { TableItem } from "@/app/src/constants/resultTable";
@@ -10,7 +10,7 @@ export default function ResultsPage() {
   const {
     items: itemsJSON = [],
     specifications: specificationsJSON = [],
-  } = useSearch();
+  } = useProductSearch();
   
 
   const [filters, setFilters] = useState({

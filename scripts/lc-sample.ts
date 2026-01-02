@@ -8,6 +8,7 @@ export const LeaseCircuitItemsJSON = [
     project_name: "Project Alpha",
     date: "2025-01-15",
     vendor_name: "Vendor A",
+    user_center:"PPC",
     from_location: "New York",
     to_location: "Los Angeles",
     bandwidth: "1 Gbps",
@@ -21,6 +22,7 @@ export const LeaseCircuitItemsJSON = [
     currency: "INR",
     project_name: "Project Beta",
     date: "2025-03-20",
+    user_center:"ARSA",
     vendor_name: "Vendor B",
     from_location: "Chicago",
     to_location: "Houston",
@@ -35,6 +37,7 @@ export const LeaseCircuitItemsJSON = [
     currency: "INR",
     project_name: "Project Gamma",
     date: "2025-06-10",
+    user_center:"POC",
     vendor_name: "Vendor C",
     from_location: "San Francisco",
     to_location: "Seattle",
@@ -79,7 +82,6 @@ function generateExcelFile(data: object[], sheetName: string, fileName: string) 
 
 // -------------------- Generate Files --------------------
 
-generateExcelFile(LeaseCircuitItemsJSON, "Items", "dummy_items.xlsx");
-generateExcelFile(LeaseCircuitSpecificationsJSON, "Specifications", "dummy_specs.xlsx");
+generateExcelFile(LeaseCircuitItemsJSON, "Items", "dummy_items_lc.xlsx");
+generateExcelFile(LeaseCircuitSpecificationsJSON, "Specifications", "dummy_specs_lc.xlsx");
 
-console.log("Dummy Excel files generated: dummy_items.xlsx, dummy_specs.xlsx");

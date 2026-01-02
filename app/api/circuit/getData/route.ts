@@ -67,13 +67,14 @@ export async function GET(req: Request) {
 
     const itemsJSONOutput: LeaseCircuitItemsJSON =
       leaseCircuits.map((lc) => ({
-        lease_circuit_id: lc.id,
+        item_id: lc.id,
         project_name: lc.project_name,
         date: lc.date.toISOString().split('T')[0],
 
         vendor_name: lc.vendor_name ?? '',
         from_location: lc.from_location ?? '',
         to_location: lc.to_location,
+        user_center:lc.user_center ?? '',
 
         bandwidth: lc.bandwidth ?? '',
         no_of_circuits: lc.no_of_circuits ?? '',
@@ -88,7 +89,7 @@ export async function GET(req: Request) {
       leaseCircuits.flatMap((lc) =>
         lc.specifications.map((spec) => ({
           spec_id: spec.id,
-          lease_circuit_id: lc.id,
+          item_id: lc.id,
           to_location: lc.to_location,
           specification: spec.specification,
         }))

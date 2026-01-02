@@ -2,116 +2,121 @@
 
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useSearch } from "@/app/src/context/SearchContext";
-
+import { useSearch } from "@/app/src/context/circuit/CircuitSearchContext";
 
 export default function SearchFilter() {
   const router = useRouter();
   const pathname = usePathname();
   const { setItems, setSpecifications } = useSearch();
-  const isUpdate = pathname?.endsWith("update") ?? false;
+
+  const isUpdate = pathname?.endsWith("circuitUpdate") ?? false;
 
   const [filters, setFilters] = useState({
-    item_name: "",
-    year: "",
     project_name: "",
-    make: "",
-    model: "",
-    category: "",
+    from_location: "",
+    to_location: "",
+    bandwidth: "",
+    no_of_circuits: "",
+    specification: "",
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setFilters({ ...filters, [e.target.name]: e.target.value });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFilters((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async () => {
     const params = new URLSearchParams();
-  
+
     Object.entries(filters).forEach(([key, value]) => {
-      if (value.trim() !== "") {
+      if (value.trim()) {
         params.append(key, value);
       }
     });
-  
-    const result = await fetch(`/api/circuit/getData?${params.toString()}`, {
+
+    const res = await fetch(`/api/circuit/getData?${params.toString()}`, {
       method: "GET",
     });
-  
-    const data = await result.json();
-  
+
+    const data = await res.json();
+
     setItems(data.itemsJSONOutput);
-    setSpecifications(data.specificationsJSONOutput);
-  
+    setSpecifications(data.LeaseCircuitSpecificationsJSONOutput);
+
+    console.log(data);
+
+    console.log(data.itemsJSONOutput);
+    console.log(data.LeaseCircuitSpecificationsJSONOutput);
+
     if (isUpdate) {
       router.push("/update/circuitUpdate/pickRecord");
     } else {
       router.push("/search/circuitSearch/result");
     }
   };
-  
-
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-sky-100 to-indigo-100 px-6">
       <div className="relative w-full max-w-4xl">
-        {/* Glow effect */}
         <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-400 via-sky-400 to-indigo-400 opacity-30 blur-2xl" />
-  
-        {/* Card */}
+
         <div className="relative bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-10">
           <h1 className="text-4xl font-extrabold text-center bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent mb-8">
             {isUpdate
               ? "Search Leased Circuit to Update"
               : "Search Leased Circuit"}
           </h1>
-  
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input
-            name="item_name"
-            placeholder="Item Name"
-            value={filters.item_name}
-            onChange={handleChange}
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            name="year"
-            placeholder="Year"
-            value={filters.year}
-            onChange={handleChange}
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            name="project_name"
-            placeholder="Project Name"
-            value={filters.project_name}
-            onChange={handleChange}
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            name="make"
-            placeholder="Make"
-            value={filters.make}
-            onChange={handleChange}
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            name="model"
-            placeholder="Model"
-            value={filters.model}
-            onChange={handleChange}
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
-          />
-          <input
-            name="category"
-            placeholder="Category"
-            value={filters.category}
-            onChange={handleChange}
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
-          />
-        </div>
-  
+            <input
+              name="project_name"
+              placeholder="Project Name"
+              value={filters.project_name}
+              onChange={handleChange}
+              className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
+            />
+
+            <input
+              name="from_location"
+              placeholder="From Location"
+              value={filters.from_location}
+              onChange={handleChange}
+              className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
+            />
+
+            <input
+              name="to_location"
+              placeholder="To Location"
+              value={filters.to_location}
+              onChange={handleChange}
+              className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
+            />
+
+            <input
+              name="bandwidth"
+              placeholder="Bandwidth"
+              value={filters.bandwidth}
+              onChange={handleChange}
+              className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
+            />
+
+            <input
+              name="no_of_circuits"
+              placeholder="Number of Circuits"
+              value={filters.no_of_circuits}
+              onChange={handleChange}
+              className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400"
+            />
+
+            <input
+              name="specification"
+              placeholder="Specification (search text)"
+              value={filters.specification}
+              onChange={handleChange}
+              className="p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 md:col-span-2"
+            />
+          </div>
+
           <div className="mt-10 flex justify-center">
             <button
               onClick={handleSubmit}
@@ -125,7 +130,4 @@ export default function SearchFilter() {
       </div>
     </div>
   );
-  
 }
-
-        

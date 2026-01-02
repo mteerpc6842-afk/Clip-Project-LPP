@@ -35,6 +35,7 @@ export async function parseExcel(file: File): Promise<ItemsJSON> {
       date:String(record.date??""),
       vendor_name:String(record.vendor_name??""),
       item_name: String(record.item_name ?? ""),
+      user_center:String(record.user_center??""),
       make: String(record.make ?? ""),
       model: String(record.model ?? ""),
       category: String(record.category ?? ""),

@@ -37,6 +37,7 @@ export async function parseExcel(file: File): Promise<LeaseCircuitItemsJSON> {
       vendor_name: record.vendor_name || "",
       from_location: record.from_location || "",
       to_location: record.to_location || "",
+      user_center:record.user_center || "",
       bandwidth: record.bandwidth || "",
       no_of_circuits: record.no_of_circuits || "",
       one_time_charges: record.one_time_charges || "",

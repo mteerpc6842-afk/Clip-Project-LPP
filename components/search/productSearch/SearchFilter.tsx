@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useSearch } from "@/app/src/context/SearchContext";
+import { useProductSearch } from "@/app/src/context/product/ProductSearchContext";
 
 
 export default function SearchFilter() {
   const router = useRouter();
   const pathname = usePathname();
-  const { setItems, setSpecifications } = useSearch();
+  const { setItems, setSpecifications } = useProductSearch();
   const isUpdate = pathname?.endsWith("productUpdate") ?? false;
 
   const [filters, setFilters] = useState({

@@ -117,14 +117,17 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
           </button>
         </div>
       )}
-
+  
       {/* CONFIRM DELETE MODAL */}
       {deleteTarget && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
           <div className="bg-white p-6 rounded shadow-md max-w-sm w-full text-center">
             <p className="mb-4">
               Are you sure you want to delete this{" "}
-              {deleteTarget.type === "item" ? "item and its specifications" : "specification"}?
+              {deleteTarget.type === "item"
+                ? "item and its specifications"
+                : "specification"}
+              ?
             </p>
             <div className="flex justify-center gap-4">
               <button
@@ -147,34 +150,38 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
           </div>
         </div>
       )}
-
-      <div className="overflow-x-auto">
-        <table className="table-fixed w-full border border-gray-300 rounded-lg shadow-sm">
+  
+      {/* TABLE */}
+      <div className="w-full overflow-x-auto">
+        <table className="table-fixed w-full min-w-[900px] border border-gray-300 rounded-lg shadow-sm">
           <thead className="bg-blue-600 text-white">
-            <tr>
-              <th className="w-12 px-3 py-3"></th>
-              <th className="w-48 px-4 py-3 text-left">Item Name</th>
-              <th className="w-32 px-4 py-3 text-left">Make</th>
-              <th className="w-32 px-4 py-3 text-left">Model</th>
-              <th className="w-32 px-4 py-3 text-left">Category</th>
-              <th className="w-32 px-4 py-3 text-right">Price</th>
-              <th className="w-32 px-4 py-3 text-right">Quantity</th>
-              <th className="w-32 px-4 py-3 text-left">Currency</th>
-              <th className="w-32 px-4 py-3 text-left">GST</th>
-              <th className="w-32 px-4 py-3 text-center ">Actions</th>
+            <tr className="h-12 text-sm">
+              <th className="w-10 sm:w-12"></th>
+  
+              <th className="w-[22%] sm:w-[20%] px-4 text-left  ">Item Name</th>
+              <th className="w-[10%] px-4 text-left  ">Center</th>
+              <th className="w-[10%] px-4 text-left  ">Make</th>
+              <th className="w-[10%] px-4 text-left  ">Model</th>
+              <th className="w-[10%] px-4 text-left  ">Category</th>
+              <th className="w-[8%] px-4 text-right  ">Price</th>
+              <th className="w-[8%] px-4 text-right  ">Quantity</th>
+              <th className="w-[8%] px-4 text-left  ">Currency</th>
+              <th className="w-[6%] px-4 text-left  ">GST</th>
+              <th className="w-[8%] px-4 text-center  ">Actions</th>
             </tr>
           </thead>
-
-          <tbody>
+  
+          <tbody className="text-sm">
             {tableItems.map((item, idx) => (
               <React.Fragment key={item.item_id}>
                 <tr
-                  className={`border-b ${
+                  className={`border-b border-gray-300 ${
                     idx % 2 === 0 ? "bg-white" : "bg-gray-50"
-                  }`}
+                  } hover:bg-gray-100`}
                 >
+                  {/* TOGGLE */}
                   <td
-                    className="px-3 py-4 cursor-pointer"
+                    className="px-3 py-3 cursor-pointer align-top"
                     onClick={() => toggleRow(item.item_id)}
                   >
                     <Image
@@ -184,27 +191,70 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
                           : "/svg/expand.svg"
                       }
                       alt="toggle"
-                      width={20}
-                      height={20}
+                      width={18}
+                      height={18}
                     />
                   </td>
-
+  
+                  {/* CELLS (fixed height + internal scroll) */}
                   <td
-                    className="px-4 py-4 h-5  overflow-auto text-blue-600 cursor-pointer hover:underline"
+                    className="px-4 py-2 text-blue-600 cursor-pointer hover:underline align-top"
                     onClick={() => handleItemClick(item)}
                   >
-                    {item.item_name}
+                    <div className="max-h-20 overflow-y-auto break-words  ">
+                      {item.item_name}
+                    </div>
                   </td>
 
-                  <td className="h-10 overflow-auto px-4 py-4 border border-gray-600">{item.make}</td>
-                  <td className="px-4 py-4 border border-gray-600">{item.model}</td>
-                  <td className="px-4 py-4 border border-gray-600">{item.category}</td>
-                  <td className="px-4 py-4 text-right border border-gray-600">{item.price}</td>
-                  <td className="px-4 py-4 text-right border border-gray-600">{item.quantity}</td>
-                  <td className="px-4 py-4 border border-gray-600">{item.currency}</td>
-                  <td className="px-4 py-4 border border-gray-600">{item.gst}</td>
-
-                  <td className="px-4 py-4 text-center border border-gray-600">
+                  <td className="px-4 py-2 align-top  ">
+                    <div className="max-h-20 overflow-y-auto break-words  ">
+                      {item.user_center}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 align-top  ">
+                    <div className="max-h-20 overflow-y-auto break-words  ">
+                      {item.make}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 align-top  ">
+                    <div className="max-h-20 overflow-y-auto break-words  ">
+                      {item.model}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 align-top  ">
+                    <div className="max-h-20 overflow-y-auto break-words  ">
+                      {item.category}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 text-right align-top  ">
+                    <div className="max-h-20 overflow-y-auto  ">
+                      {item.price}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 text-right align-top">
+                    <div className="max-h-20 overflow-y-auto">
+                      {item.quantity}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 align-top">
+                    <div className="max-h-20 overflow-y-auto break-words">
+                      {item.currency}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 align-top">
+                    <div className="max-h-20 overflow-y-auto">
+                      {item.gst}
+                    </div>
+                  </td>
+  
+                  <td className="px-4 py-2 text-center align-top">
                     <button
                       onClick={() =>
                         setDeleteTarget({ type: "item", item_id: item.item_id })
@@ -215,32 +265,38 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
                     </button>
                   </td>
                 </tr>
-
+  
+                {/* SPECIFICATIONS */}
                 {expandedRows.has(item.item_id) && (
                   <tr>
-                    <td colSpan={9} className="bg-gray-50 px-4 py-3 border  whitespace-pre-wrap  border-gray-600">
-                      {item.specifications.map((spec, i) => (
-                        <div
-                          key={i}
-                          className="flex justify-between gap-4  whitespace-pre-wrap  mb-2"
-                        >
-                          <p className="bg-white p-3 rounded shadow  whitespace-pre-wrap  flex-1">
-                            {spec.value}
-                          </p>
-                          <button
-                            onClick={() =>
-                              setDeleteTarget({
-                                type: "spec",
-                                item_id: item.item_id,
-                                spec_id: spec.spec_id,
-                              })
-                            }
-                            className="text-red-600 text-sm hover:underline"
+                    <td
+                      colSpan={10}
+                      className="bg-gray-50 px-4 py-3 border-t"
+                    >
+                      <div className="max-h-[40vh] overflow-y-auto space-y-2">
+                        {item.specifications.map((spec, i) => (
+                          <div
+                            key={i}
+                            className="flex justify-between gap-4"
                           >
-                            Delete
-                          </button>
-                        </div>
-                      ))}
+                            <p className="bg-white p-3 rounded shadow flex-1 break-words whitespace-pre-wrap">
+                              {spec.value}
+                            </p>
+                            <button
+                              onClick={() =>
+                                setDeleteTarget({
+                                  type: "spec",
+                                  item_id: item.item_id,
+                                  spec_id: spec.spec_id,
+                                })
+                              }
+                              className="text-red-600 text-sm hover:underline self-start"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        ))}
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -251,6 +307,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
       </div>
     </div>
   );
+  
 };
 
 export default ItemsTable;
