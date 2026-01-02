@@ -35,7 +35,7 @@ export default function SearchFilter() {
       }
     });
   
-    const result = await fetch(`/api/insertData?${params.toString()}`, {
+    const result = await fetch(`/api/product/getData?${params.toString()}`, {
       method: "GET",
     });
   
@@ -43,11 +43,12 @@ export default function SearchFilter() {
   
     setItems(data.itemsJSONOutput);
     setSpecifications(data.specificationsJSONOutput);
+    console.log(data);
   
     if (isUpdate) {
       router.push("/update/productUpdate/pickRecord");
     } else {
-      router.push("/search/result");
+      router.push("/search/productSearch/result");
     }
   };
   

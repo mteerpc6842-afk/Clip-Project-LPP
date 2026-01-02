@@ -16,6 +16,7 @@ datasource db {
 
 model Product {
   id            Int             @id @default(autoincrement())
+  user_center   String?
   project_name  String
   purchase_date DateTime
   vendor_name   String?

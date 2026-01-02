@@ -35,7 +35,7 @@ export default function SearchFilter() {
       }
     });
   
-    const result = await fetch(`/api/insertData?${params.toString()}`, {
+    const result = await fetch(`/api/circuit/getData?${params.toString()}`, {
       method: "GET",
     });
   
@@ -45,9 +45,9 @@ export default function SearchFilter() {
     setSpecifications(data.specificationsJSONOutput);
   
     if (isUpdate) {
-      router.push("/insert/update/pickRecord");
+      router.push("/update/circuitUpdate/pickRecord");
     } else {
-      router.push("/search/result");
+      router.push("/search/circuitSearch/result");
     }
   };
   

@@ -43,6 +43,7 @@ export default function NewRecordByInterface({
         item_id: item.item_id,
         item_name: item.item_name,
         make: item.make,
+        user_center: item.user_center,
         model: item.model,
         category: item.category,
         price: String(item.price),
@@ -95,6 +96,7 @@ const [modal, setModal] = useState<{
         item_name: "",
         make: "",
         model: "",
+        user_center: "",
         category: "",
         price: "",
         quantity: "",
@@ -177,6 +179,7 @@ const [modal, setModal] = useState<{
         item_id: item.item_id,
         project_name: projectName,
         date,
+        user_center: item.user_center || "",
         vendor_name: vendorName,
         item_name: item.item_name,
         make: item.make,
@@ -201,7 +204,7 @@ const [modal, setModal] = useState<{
       );
   
       const res = await fetch(
-        isEditMode ? "/api/updateData" : "/api/insertData",
+        isEditMode ? "/api/product/update" : "/api/product/insertData",
         {
           method: isEditMode ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -278,6 +281,7 @@ const [modal, setModal] = useState<{
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <Input label="Item Name" value={item.item_name} onChange={(v) => updateItem(itemIndex, "item_name", v)} />
+                    <Input label="User Center" value={item.user_center?? ""} onChange={(v) => updateItem(itemIndex, "user_center", v)} />
                     <Input label="Make" value={item.make} onChange={(v) => updateItem(itemIndex, "make", v)} />
                     <Input label="Model" value={item.model} onChange={(v) => updateItem(itemIndex, "model", v)} />
                     <Input label="Category" value={item.category} onChange={(v) => updateItem(itemIndex, "category", v)} />

@@ -14,80 +14,12 @@ interface LeaseCircuitFilters {
 }
 
 export type InsertLeaseCircuitRequestBody = {
-  leaseCircuitItemsJSONOutput: LeaseCircuitItemsJSON;
-  leaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON;
+  itemsJSONOutput: LeaseCircuitItemsJSON;
+  LeaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON;
 };
 
-/* ============================
-   POST : INSERT DATA
-============================ */
-export async function POST(req: Request) {
-  try {
-    const body: InsertLeaseCircuitRequestBody = await req.json();
-    const {
-      leaseCircuitItemsJSONOutput,
-      leaseCircuitSpecificationsJSONOutput,
-    } = body;
 
-    /** Map specifications by to_location */
-    const specMap: Record<string, string[]> = {};
 
-    for (const spec of leaseCircuitSpecificationsJSONOutput) {
-      const key = spec.to_location ?? '';
-      if (!key) continue;
-
-      if (!specMap[key]) specMap[key] = [];
-      specMap[key].push(spec.specification);
-    }
-
-    await prisma.$transaction(async (tx) => {
-      for (const item of leaseCircuitItemsJSONOutput) {
-        const specsForLocation = specMap[item.to_location ?? ''] ?? [];
-
-        await tx.leaseCircuit.create({
-          data: {
-            currency: item.currency ?? null,
-            project_name: item.project_name,
-            date: new Date(item.date),
-
-            vendor_name: item.vendor_name ?? null,
-            from_location: item.from_location ?? null,
-            to_location: item.to_location,
-
-            bandwidth: item.bandwidth ?? null,
-            no_of_circuits: item.no_of_circuits ?? null,
-
-            one_time_charges: item.one_time_charges ?? null,
-            annual_recurring_charges: item.annual_recurring_charges ??  null,
-            gst: item.gst ?? null,
-            mode_of_tender: item.mode_of_tender ?? null,
-
-            specifications: {
-              create: specsForLocation.map((specification) => ({
-                specification,
-              })),
-            },
-          },
-        });
-      }
-    });
-
-    return NextResponse.json(
-      { message: 'Lease circuit data inserted successfully' },
-      { status: 200 }
-    );
-  } catch (error) {
-    console.error('[LEASE_CIRCUIT_INSERT_ERROR]', error);
-    return NextResponse.json(
-      { error: 'Failed to insert lease circuit data' },
-      { status: 500 }
-    );
-  }
-}
-
-/* ============================
-   GET : FETCH DATA
-============================ */
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
@@ -133,7 +65,7 @@ export async function GET(req: Request) {
       },
     });
 
-    const leaseCircuitItemsJSONOutput: LeaseCircuitItemsJSON =
+    const itemsJSONOutput: LeaseCircuitItemsJSON =
       leaseCircuits.map((lc) => ({
         lease_circuit_id: lc.id,
         project_name: lc.project_name,
@@ -147,13 +79,12 @@ export async function GET(req: Request) {
         no_of_circuits: lc.no_of_circuits ?? '',
 
         one_time_charges: lc.one_time_charges ?? '0',
-        annual_recurring_charge:
-          lc.annual_recurring_charges ?? '0',
+        annual_recurring_charges: lc.annual_recurring_charges ?? '0',
         gst: lc.gst ?? '0',
         mode_of_tender: lc.mode_of_tender ?? '',
       }));
 
-    const leaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON =
+    const LeaseCircuitSpecificationsJSONOutput: LeaseCircuitSpecificationsJSON =
       leaseCircuits.flatMap((lc) =>
         lc.specifications.map((spec) => ({
           spec_id: spec.id,
@@ -165,8 +96,8 @@ export async function GET(req: Request) {
 
     return NextResponse.json(
       {
-        leaseCircuitItemsJSONOutput,
-        leaseCircuitSpecificationsJSONOutput,
+        itemsJSONOutput,
+        LeaseCircuitSpecificationsJSONOutput,
       },
       { status: 200 }
     );

@@ -75,7 +75,7 @@ function NewRecordByDocs() {
         if (productExcel) formData.append("leaseCircuitItemsFile", productExcel);
         if (specExcel) formData.append("leaseCircuitSpecsFile", specExcel);
        
-        const response = await fetch("/api/leaseCircuit/parseExcelData", {
+        const response = await fetch("/api/circuit/parseExcelData", {
           method: "POST",
           body: formData,
         });
@@ -94,7 +94,7 @@ function NewRecordByDocs() {
         if (productExcel) formData.append("itemsFile", productExcel);
         if (docFile) formData.append("specsFile", docFile); // Word or PDF
   
-        const response = await fetch("/api/parseData", {
+        const response = await fetch("/api/circuit/parseData", {
           method: "POST",
           body: formData,
         });

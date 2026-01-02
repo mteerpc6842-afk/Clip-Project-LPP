@@ -170,7 +170,7 @@ const updateSpec = (index: number, value: string) => {
   );
 
   const res = await fetch(
-    isEditMode ? "/api/leaseCircuit/updateData" : "/api/leaseCircuit/insertData",
+    isEditMode ? "/api/circuit/update" : "/api/circuit/insertData",
     {
       method: isEditMode ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },

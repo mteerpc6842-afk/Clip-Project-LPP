@@ -8,6 +8,7 @@ export type Specification = {
 export type Item = {
   item_id?: number;
   item_name: string;
+  user_center?: string;
   make: string;
   model: string;
   category: string;
@@ -23,6 +24,7 @@ export type ItemField = Exclude<keyof Item, "specifications">;
 export type ItemsJSON = {
   item_id?: number;
   project_name: string;
+  user_center?: string;
   date: string;
   vendor_name: string;
   item_name: string;

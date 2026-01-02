@@ -1,4 +1,4 @@
-import { prisma } from "../../src/lib/prisma";
+import { prisma } from "../../../src/lib/prisma";
 import { NextResponse } from "next/server";
 import {
   ItemsJSON,
@@ -31,6 +31,7 @@ export async function PUT(req: Request) {
               project_name: item.project_name,
               purchase_date: new Date(item.date),
               vendor_name: item.vendor_name,
+              user_center: item.user_center,
               item_name: item.item_name,
               make: item.make,
               model: item.model,
@@ -49,6 +50,7 @@ export async function PUT(req: Request) {
               purchase_date: new Date(item.date),
               vendor_name: item.vendor_name,
               item_name: item.item_name,
+              user_center: item.user_center,
               make: item.make,
               model: item.model,
               category: item.category,

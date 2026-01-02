@@ -35,7 +35,7 @@ export default function SearchFilter() {
       }
     });
   
-    const result = await fetch(`/api/insertData?${params.toString()}`, {
+    const result = await fetch(`/api/service/getData?${params.toString()}`, {
       method: "GET",
     });
   

@@ -1,6 +1,7 @@
 export type TableItem = {
   item_id: number; // added item_id
   project_name: string;
+  user_center?: string;
   vendor_name: string;
   date: string;
   item_name: string;
@@ -21,6 +22,7 @@ export type ResultItemsJSON = {
   item_id?: number;
   project_name: string;
   date: string;
+  user_center?: string;
   vendor_name: string;
   item_name: string;
   make: string;

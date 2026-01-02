@@ -10,14 +10,14 @@ const searchOptions = [
     description:
       "Discover a wide range of products tailored to your business needs with smart and fast search.",
     icon: "/svg/product.svg",
-    route: "/search/filtersearch",
+    route: "/search/productSearch/filtersearch",
   },
   {
     title: "Search Services",
     description:
       "Find trusted services and solutions designed to help your business grow effortlessly.",
     icon: "/svg/service.svg",
-    route: "/search/service",
+    route: "/search/serviceSearch/filtersearch",
   },
   {
     title: "Search Lease Circuits",

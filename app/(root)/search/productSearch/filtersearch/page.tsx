@@ -1,4 +1,4 @@
-import SearchFilter from "@/components/search/SearchFilter"
+import SearchFilter from "@/components/search/productSearch/SearchFilter"
 
 export default function Search() {
   return (

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearch } from "@/app/src/context/SearchContext";
-import ItemsTable from "@/components/search/SearchTable";
+import ItemsTable from "@/components/search/productSearch/SearchTable";
 import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
 import { TableItem } from "@/app/src/constants/resultTable";
 

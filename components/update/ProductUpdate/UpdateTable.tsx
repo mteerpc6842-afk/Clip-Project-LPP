@@ -38,13 +38,13 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
 
     await saveRecord(record);
     window.location.href =
-      "/insert/newRecord/ByInterface/RecordedInterface";
+      "/insert/productInsert/newRecord/ByInterface/RecordedInterface";
   };
 
   // -------- DELETE ITEM (with all specs) ----------
   const deleteItem = async (item_id: number) => {
     try {
-      const res = await fetch("/api/delete/item", {
+      const res = await fetch("/api/product/delete/item", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ item_id }),
@@ -75,7 +75,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items }) => {
   const deleteSpec = async (item_id: number, spec_id?: number) => {
     if (!spec_id) return;
     try {
-      const res = await fetch("/api/delete/specification", {
+      const res = await fetch("/api/product/delete/specification", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ spec_id }),

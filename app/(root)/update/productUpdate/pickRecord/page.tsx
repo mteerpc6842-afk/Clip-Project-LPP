@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useSearch } from "@/app/src/context/SearchContext";
 import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
 import { TableItem } from "@/app/src/constants/resultTable";
-import ItemsTable from "@/components/update/UpdateTable";
+import ItemsTable from "@/components/update/ProductUpdate/UpdateTable";
 
 export default function ResultsPage() {
   const { items: itemsJSON, specifications: specificationsJSON } = useSearch();

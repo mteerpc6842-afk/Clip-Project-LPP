@@ -1,4 +1,4 @@
-import SearchFilter from '@/components/search/SearchFilter';
+import SearchFilter from '@/components/search/productSearch/SearchFilter';
 import React from 'react';
 // import Update from './Update'; // assuming Update component is in the same folder
 

@@ -2,12 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { useSearch } from "@/app/src/context/SearchContext";
-import ItemsTable from "@/components/search/SearchTable";
+import ItemsTable from "@/components/search/productSearch/SearchTable";
 import { ResultItemsJSON as ItemsJSON, ResultSpecificationsJSON as SpecificationsJSON } from "@/app/src/constants/resultTable";
 import { TableItem } from "@/app/src/constants/resultTable";
 
 export default function ResultsPage() {
-  const { items: itemsJSON, specifications: specificationsJSON } = useSearch();
+  const {
+    items: itemsJSON = [],
+    specifications: specificationsJSON = [],
+  } = useSearch();
+  
 
   const [filters, setFilters] = useState({
     item_name: "",
@@ -70,6 +74,7 @@ export default function ResultsPage() {
         item_id: item.item_id!, // safe because of previous filter
         project_name: item.project_name,
         date: item.date,
+        user_center: item.user_center,
         vendor_name: item.vendor_name,
         item_name: item.item_name,
         make: item.make,
