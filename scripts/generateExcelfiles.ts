@@ -3,67 +3,37 @@ import fs from "fs"; // Only for Node.js environment
 
 // -------------------- Dummy Data --------------------
 const itemsJSON = [
-  { "item_name": "Quantum Precision Oscilloscope", "make": "Tektronix Plus", "model": "", "category": "Electronics", "price": 4500, "quantity": 2, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Industrial Hydraulic Press", "make": "", "model": "HP-30T", "category": "Machinery", "price": 12500, "quantity": 1, "currency": "USD", "gst": 28, "project_name": "Project Beta", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Ergonomic Mesh Task Chair", "make": "Steelcase Elite", "model": "", "category": "", "price": 850, "quantity": 15, "currency": "USD", "gst": 18, "project_name": "Office Refresh", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "High-Density Server Rack", "make": "", "model": "SR-42U", "category": "IT Infrastructure", "price": 2100, "quantity": 4, "currency": "USD", "gst": 18, "project_name": "Data Center", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Heavy Duty Safety Boots", "make": "Caterpillar", "model": "", "category": "Safety Gear", "price": 120, "quantity": 50, "currency": "USD", "gst": 18, "project_name": "Project Gamma", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Laser Distance Measurer", "make": "", "model": "", "category": "Tools", "price": 250, "quantity": 12, "currency": "USD", "gst": 18, "project_name": "Project Gamma", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "4K Ultra-Wide Monitor", "make": "LG Display", "model": "38WN95C", "category": "", "price": 1100, "quantity": 8, "currency": "USD", "gst": 18, "project_name": "Office Refresh", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Industrial Air Compressor", "make": "", "model": "DXCM20", "category": "", "price": 1800, "quantity": 3, "currency": "USD", "gst": 28, "project_name": "Project Beta", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Wireless Access Point", "make": "Ubiquiti", "model": "", "category": "IT Infrastructure", "price": 199, "quantity": 20, "currency": "USD", "gst": 18, "project_name": "Data Center", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Noise Cancelling Headset", "make": "", "model": "WH-1000XM5", "category": "Electronics", "price": 350, "quantity": 10, "currency": "USD", "gst": 18, "project_name": "Office Refresh", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Titanium Alloy Drill Bits", "make": "Milwaukee", "model": "", "category": "", "price": 75, "quantity": 100, "currency": "USD", "gst": 18, "project_name": "Project Gamma", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Thermal Imaging Camera", "make": "", "model": "E8-XT", "category": "Electronics", "price": 2900, "quantity": 2, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Smart Door Lock System", "make": "August Home", "model": "", "category": "", "price": 230, "quantity": 30, "currency": "USD", "gst": 18, "project_name": "Smart Build", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Modular Solar Panel", "make": "", "model": "SP-400W", "category": "Energy", "price": 900, "quantity": 40, "currency": "USD", "gst": 18, "project_name": "Solar Farm", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Electric Pallet Jack", "make": "", "model": "", "category": "Logistics", "price": 3200, "quantity": 5, "currency": "USD", "gst": 28, "project_name": "Warehouse A", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Automatic Voltage Regulator", "make": "APC Schneider", "model": "", "category": "", "price": 450, "quantity": 10, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Outdoor Security Camera", "make": "", "model": "VMC-4", "category": "Electronics", "price": 299, "quantity": 25, "currency": "USD", "gst": 18, "project_name": "Smart Build", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Fiber Optic Splicer", "make": "Fujikura", "model": "", "category": "", "price": 7500, "quantity": 1, "currency": "USD", "gst": 28, "project_name": "Data Center", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Concrete Mixer Truck", "make": "", "model": "Granite-2025", "category": "Construction", "price": 145000, "quantity": 1, "currency": "USD", "gst": 28, "project_name": "Project Gamma", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Acoustic Wall Panels", "make": "", "model": "", "category": "Furniture", "price": 150, "quantity": 100, "currency": "USD", "gst": 18, "project_name": "Office Refresh", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Hydraulic Torque Wrench", "make": "Enerpac", "model": "", "category": "", "price": 1200, "quantity": 6, "currency": "USD", "gst": 18, "project_name": "Project Beta", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Smart Thermostat", "make": "", "model": "Learning-T3", "category": "Hardware", "price": 249, "quantity": 50, "currency": "USD", "gst": 18, "project_name": "Smart Build", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Portable Power Station", "make": "", "model": "", "category": "Energy", "price": 1600, "quantity": 4, "currency": "USD", "gst": 18, "project_name": "Solar Farm", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Warehouse Barcode Scanner", "make": "Zebra", "model": "", "category": "", "price": 450, "quantity": 15, "currency": "USD", "gst": 18, "project_name": "Warehouse A", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "LED High Bay Lights", "make": "", "model": "CoreLine-25", "category": "Electrical", "price": 180, "quantity": 80, "currency": "USD", "gst": 18, "project_name": "Warehouse A", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Steel Structural Beams", "make": "", "model": "", "category": "Construction", "price": 2500, "quantity": 20, "currency": "USD", "gst": 28, "project_name": "Project Gamma", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Fire Suppression Cylinder", "make": "Kidde", "model": "", "category": "", "price": 1400, "quantity": 10, "currency": "USD", "gst": 28, "project_name": "Data Center", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Drafting Height Desk", "make": "", "model": "Standing-D", "category": "Furniture", "price": 700, "quantity": 6, "currency": "USD", "gst": 18, "project_name": "Office Refresh", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Variable Frequency Drive", "make": "", "model": "", "category": "Electrical", "price": 1100, "quantity": 5, "currency": "USD", "gst": 18, "project_name": "Project Beta", "vendor_name": "Shyam", "date": "2025" },
-
-  { "item_name": "Ultrasonic Leak Detector", "make": "UE Systems", "model": "", "category": "", "price": 3200, "quantity": 2, "currency": "USD", "gst": 18, "project_name": "Project Beta", "vendor_name": "Shyam", "date": "2025" }
-];
-
+  { "item_name": "Quantum Precision Oscilloscope", "make": "Tektronix Plus", "model": "", "category": "Electronics", "price": 4500, "quantity": 2, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Industrial Hydraulic Press", "make": "", "model": "HP-30T", "category": "Machinery", "price": 12500, "quantity": 1, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Ergonomic Mesh Task Chair", "make": "Steelcase Elite", "model": "", "category": "", "price": 850, "quantity": 15, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "High-Density Server Rack", "make": "", "model": "SR-42U", "category": "IT Infrastructure", "price": 2100, "quantity": 4, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Heavy Duty Safety Boots", "make": "Caterpillar", "model": "", "category": "Safety Gear", "price": 120, "quantity": 50, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Laser Distance Measurer", "make": "", "model": "", "category": "Tools", "price": 250, "quantity": 12, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "4K Ultra-Wide Monitor", "make": "LG Display", "model": "38WN95C", "category": "", "price": 1100, "quantity": 8, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Industrial Air Compressor", "make": "", "model": "DXCM20", "category": "", "price": 1800, "quantity": 3, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Wireless Access Point", "make": "Ubiquiti", "model": "", "category": "IT Infrastructure", "price": 199, "quantity": 20, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Noise Cancelling Headset", "make": "", "model": "WH-1000XM5", "category": "Electronics", "price": 350, "quantity": 10, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Titanium Alloy Drill Bits", "make": "Milwaukee", "model": "", "category": "", "price": 75, "quantity": 100, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Thermal Imaging Camera", "make": "", "model": "E8-XT", "category": "Electronics", "price": 2900, "quantity": 2, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Smart Door Lock System", "make": "August Home", "model": "", "category": "", "price": 230, "quantity": 30, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Modular Solar Panel", "make": "", "model": "SP-400W", "category": "Energy", "price": 900, "quantity": 40, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Electric Pallet Jack", "make": "", "model": "", "category": "Logistics", "price": 3200, "quantity": 5, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Automatic Voltage Regulator", "make": "APC Schneider", "model": "", "category": "", "price": 450, "quantity": 10, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Outdoor Security Camera", "make": "", "model": "VMC-4", "category": "Electronics", "price": 299, "quantity": 25, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Fiber Optic Splicer", "make": "Fujikura", "model": "", "category": "", "price": 7500, "quantity": 1, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Concrete Mixer Truck", "make": "", "model": "Granite-2025", "category": "Construction", "price": 145000, "quantity": 1, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Acoustic Wall Panels", "make": "", "model": "", "category": "Furniture", "price": 150, "quantity": 100, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Hydraulic Torque Wrench", "make": "Enerpac", "model": "", "category": "", "price": 1200, "quantity": 6, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Smart Thermostat", "make": "", "model": "Learning-T3", "category": "Hardware", "price": 249, "quantity": 50, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Portable Power Station", "make": "", "model": "", "category": "Energy", "price": 1600, "quantity": 4, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Warehouse Barcode Scanner", "make": "Zebra", "model": "", "category": "", "price": 450, "quantity": 15, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "LED High Bay Lights", "make": "", "model": "CoreLine-25", "category": "Electrical", "price": 180, "quantity": 80, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Steel Structural Beams", "make": "", "model": "", "category": "Construction", "price": 2500, "quantity": 20, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Fire Suppression Cylinder", "make": "Kidde", "model": "", "category": "", "price": 1400, "quantity": 10, "currency": "USD", "gst": 28, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Drafting Height Desk", "make": "", "model": "Standing-D", "category": "Furniture", "price": 700, "quantity": 6, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Variable Frequency Drive", "make": "", "model": "", "category": "Electrical", "price": 1100, "quantity": 5, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" },
+  { "item_name": "Ultrasonic Leak Detector", "make": "UE Systems", "model": "", "category": "", "price": 3200, "quantity": 2, "currency": "USD", "gst": 18, "project_name": "Project Alpha", "vendor_name": "Shyam", "date": "2025-01-01" }
+]
 
 
 const specificationsJSON = [

@@ -3,6 +3,14 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { TableItem } from "@/app/src/constants/resultTable";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
+
+interface JsPDFWithAutoTable extends jsPDF {
+  lastAutoTable?: {
+    finalY: number;
+  };
+}
 
 
 type ItemsTableProps = {
@@ -40,9 +48,130 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
     );
   };
 
+  const addPageNumbers = (doc: jsPDF) => {
+    const pageCount = doc.getNumberOfPages();
+  
+    doc.setFontSize(9);
+  
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.text(
+        `Page ${i} of ${pageCount}`,
+        doc.internal.pageSize.getWidth() - 20,
+        doc.internal.pageSize.getHeight() - 10,
+        { align: "right" }
+      );
+    }
+  };
+  
+
+  const handleExportPDF = () => {
+    const doc = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
+    }) as JsPDFWithAutoTable;
+  
+    doc.setFontSize(14);
+    doc.text("Items Report", 14, 15);
+  
+    let startY = 22;
+  
+    items.forEach((item, index) => {
+      autoTable(doc, {
+        startY,
+        head: [[
+          "Item Name",
+          "Project",
+          "Center",
+          "Make",
+          "Model",
+          "Category",
+          "Price",
+          "Qty",
+          "Currency",
+          "GST",
+          "Vendor"
+        ]],
+        body: [[
+          item.item_name,
+          item.project_name,
+          item.user_center || "-",
+          item.make,
+          item.model,
+          item.category,
+          item.price.toString(),
+          item.quantity,
+          item.currency,
+          item.gst.toString(),
+          item.vendor_name,
+        ]],
+        styles: {
+          fontSize: 8,
+          cellPadding: 2,
+          valign: "top",
+        },
+        headStyles: {
+          fillColor: [41, 98, 255],
+          textColor: 255,
+        },
+        theme: "grid",
+        margin: { left: 10, right: 10 },
+      });
+
+      startY = (doc.lastAutoTable?.finalY || startY) + 4;
+
+  
+      // ---------- SPECIFICATIONS ----------
+      if (item.specifications?.length > 0) {
+        autoTable(doc, {
+          startY,
+          head: [["Specifications"]],
+          body: item.specifications.map((spec, i) => [
+            `Specification ${i + 1}:\n${spec.value}`,
+          ]),
+          styles: {
+            fontSize: 8,
+            cellPadding: 3,
+            valign: "top",
+            overflow: "linebreak",
+          },
+          headStyles: {
+            fillColor: [230, 230, 230],
+            textColor: 20,
+          },
+          theme: "grid",
+          margin: { left: 20, right: 10 },
+        });
+
+        startY = (doc.lastAutoTable?.finalY || startY) + 8;
+      }
+  
+      // Add new page if needed
+      if (startY > 260) {
+        doc.addPage();
+        startY = 20;
+      }
+    });
+
+    addPageNumbers(doc);
+  
+    doc.save("items-report.pdf");
+  };
+  
+
  
   return (
     <div className="p-4">
+      <div className="flex justify-end mb-3">
+      <button
+        onClick={handleExportPDF}
+        className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm"
+      >
+        Export PDF
+      </button>
+      </div>
+
       {/* TABLE CONTAINER */}
       <div className="w-full max-w-full overflow-x-auto border rounded-lg shadow">
         <table className="table-fixed w-full min-w-[1024px] border-collapse">

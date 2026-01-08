@@ -12,26 +12,18 @@ export async function DELETE(req: Request) {
       );
     }
 
-    await prisma.$transaction(async (tx) => {
-      // Delete specifications first
-      await tx.specification.deleteMany({
-        where: { product_id: Number(item_id) },
-      });
-
-      // Delete item
-      await tx.product.delete({
-        where: { id: Number(item_id) },
-      });
+    await prisma.manpower.delete({
+      where: { id: Number(item_id) },
     });
 
     return NextResponse.json(
-      { message: "Item and specifications deleted successfully" },
+      { message: "Manpower record deleted successfully" },
       { status: 200 }
     );
   } catch (error) {
-    console.error("[DELETE_ITEM_ERROR]", error);
+    console.error("[DELETE_MANPOWER_ERROR]", error);
     return NextResponse.json(
-      { error: "Failed to delete item" },
+      { error: "Failed to delete manpower record" },
       { status: 500 }
     );
   }

@@ -1,36 +1,25 @@
-import { parseExcel } from "@/app/src/lib/parsers/excel";
-import { parseExcelSpecs } from "@/app/src/lib/parsers/excelSpecs";
+import { parseExcel } from "@/app/src/lib/parsers/manpowerParsers/excel";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
     const formData = await req.formData();
 
-    const excelFileItems = formData.get("itemsFile") as File | null;
-    const excelFileSpecs = formData.get("specsFile") as File | null;
+    const excelFileManpower = formData.get("manpowerFile") as File | null;
 
-    if (!excelFileItems || !excelFileSpecs) {
+    if (!excelFileManpower) {
       return NextResponse.json(
-        { error: "Excel files are required" },
+        { error: "Excel file is required" },
         { status: 400 }
       );
     }
 
     // 1. Parse Excel
-    const itemsJSON = await parseExcel(excelFileItems);
-    console.log("The items JSON is", itemsJSON);
+    const manpowerJSON = await parseExcel(excelFileManpower);
+    console.log("The manpower JSON is", manpowerJSON);
 
-
-    // 2. Parse Excel
-    const specificationsJSON = await parseExcelSpecs(excelFileSpecs);
-    console.log("The raw specifications are ",specificationsJSON)
-
-    
-    //Add function to map the items with specs
-      
     return NextResponse.json({
-      itemsJSON,
-      specificationsJSON
+      manpowerJSON,
     });
   } catch (error) {
     console.error("Parse error:", error);
@@ -40,5 +29,3 @@ export async function POST(req: Request) {
     );
   }
 }
-
-

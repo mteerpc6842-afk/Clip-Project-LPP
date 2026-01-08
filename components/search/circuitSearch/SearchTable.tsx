@@ -3,6 +3,15 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { LeaseCircuitTableItem } from "@/app/src/constants/resultTable";
+import jsPDF from "jspdf";
+import autoTable from "jspdf-autotable";
+
+interface JsPDFWithAutoTable extends jsPDF {
+  lastAutoTable?: {
+    finalY: number;
+  };
+}
+
 
 type ItemsTableProps = {
   items: LeaseCircuitTableItem[];
@@ -36,8 +45,129 @@ const CircuitTable: React.FC<ItemsTableProps> = ({
     );
   };
 
+  const addPageNumbers = (doc: jsPDF) => {
+    const pageCount = doc.getNumberOfPages();
+  
+    doc.setFontSize(9);
+  
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.text(
+        `Page ${i} of ${pageCount}`,
+        doc.internal.pageSize.getWidth() - 20,
+        doc.internal.pageSize.getHeight() - 10,
+        { align: "right" }
+      );
+    }
+  };
+  
+
+  const handleExportPDF = () => {
+    const doc = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
+    }) as JsPDFWithAutoTable;
+  
+    doc.setFontSize(14);
+    doc.text("Lease Circuit Report", 14, 15);
+  
+    let startY = 22;
+  
+    items.forEach((item) => {
+      // -------- MAIN TABLE --------
+      autoTable(doc, {
+        startY,
+        head: [[
+          "Project",
+          "Center",
+          "From",
+          "To",
+          "Bandwidth",
+          "Circuits",
+          "One-Time",
+          "Annual",
+          "GST",
+          "Mode",
+          "Vendor",
+        ]],
+        body: [[
+          item.project_name,
+          item.user_center ?? "-",
+          item.from_location ?? "-",
+          item.to_location,
+          item.bandwidth ?? "-",
+          item.no_of_circuits ?? "-",
+          item.one_time_charges ?? "-",
+          item.annual_recurring_charges ?? "-",
+          item.gst ?? "-",
+          item.mode_of_tender ?? "-",
+          item.vendor_name ?? "-",
+        ]],
+        theme: "grid",
+        styles: {
+          fontSize: 8,
+          cellPadding: 2,
+          valign: "top",
+        },
+        headStyles: {
+          fillColor: [41, 98, 255],
+          textColor: 255,
+        },
+        margin: { left: 10, right: 10 },
+      });
+  
+      startY = (doc.lastAutoTable?.finalY ?? startY) + 4;
+  
+      // -------- SPECIFICATIONS --------
+      if (item.specifications?.length > 0) {
+        autoTable(doc, {
+          startY,
+          head: [["Specifications"]],
+          body: item.specifications.map((spec, i) => [
+            `Specification ${i + 1}:\n${spec.value}`,
+          ]),
+          theme: "grid",
+          styles: {
+            fontSize: 8,
+            cellPadding: 3,
+            overflow: "linebreak",
+            valign: "top",
+          },
+          headStyles: {
+            fillColor: [230, 230, 230],
+            textColor: 20,
+          },
+          margin: { left: 20, right: 10 },
+        });
+  
+        startY = (doc.lastAutoTable?.finalY ?? startY) + 8;
+      }
+  
+      // -------- PAGE BREAK --------
+      if (startY > 260) {
+        doc.addPage();
+        startY = 20;
+      }
+    });
+
+    addPageNumbers(doc);
+  
+    doc.save("lease-circuit-report.pdf");
+  };
+  
+
   return (
     <div className="p-4">
+      <div className="flex justify-end mb-3">
+        <button
+          onClick={handleExportPDF}
+          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm"
+        >
+          Export PDF
+        </button>
+      </div>
+
       <div className="w-full overflow-x-auto border rounded-lg shadow">
         <table className="table-fixed w-full min-w-[1200px] border-collapse">
           {/* HEADER */}

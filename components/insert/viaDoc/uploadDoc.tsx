@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 
 type UploadDocumentCardsProps = {
   onExcelUpload?: (file: File) => void;
@@ -12,6 +13,12 @@ export default function UploadDocumentCards({
   onExcelUpload,
   onDocUpload,
 }: UploadDocumentCardsProps) {
+
+  const pathname = usePathname();
+
+  const product = pathname?.endsWith("productInsert/newRecord/ByDocs") ?? false;
+  console.log("Pathname is correct", product);
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
       {/* Excel Upload */}
@@ -21,7 +28,7 @@ export default function UploadDocumentCards({
         helperText="Download the required Excel format to ensure accurate data submission."
         accept=".xlsx,.xls,.ods"
         allowedExtensions={["xlsx", "xls", "ods"]}
-        formatHref="/formats/purchase_format.xlsx"
+        formatHref={product?"/formats/purchase_format.xlsx":"Abraar is change krr"}
         gradient="from-emerald-50 via-white to-emerald-100"
         iconSrc="/svg/spreadsheet.svg"
         onFileSelect={onExcelUpload}
@@ -34,7 +41,8 @@ export default function UploadDocumentCards({
         helperText="Download the required document format to describe each purchased product."
         accept=".pdf,.doc,.docx,.odt"
         allowedExtensions={["pdf", "doc", "docx", "odt"]}
-        formatHref="/formats/product_details.docx"
+
+        formatHref={product?"/formats/product_details.docx":"Abraar is change krr"}
         gradient="from-indigo-50 via-white to-indigo-100"
         iconSrc="/svg/word.svg"
         onFileSelect={onDocUpload}
@@ -68,6 +76,8 @@ function UploadCard({
 }) {
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  console.log("This is the file name",formatHref)
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];

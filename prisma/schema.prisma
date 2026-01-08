@@ -78,3 +78,18 @@ model LeaseCircuitSpecification {
   leaseCircuit     LeaseCircuit @relation(fields: [lease_circuit_id], references: [id], onDelete: Cascade)
 }
 
+
+
+model Manpower {
+  id                Int       @id @default(autoincrement())
+
+  post              String?
+  position          String?
+  no_of_officials   String?
+  salary            String?
+  date              DateTime?
+  tax               String?
+  qualifications    String?   @db.MediumText
+
+  created_at        DateTime  @default(now())
+}

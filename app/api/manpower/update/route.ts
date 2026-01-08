@@ -1,102 +1,57 @@
 import { prisma } from "../../../src/lib/prisma";
 import { NextResponse } from "next/server";
-import {
-  ItemsJSON,
-  SpecificationsJSON,
-} from "@/app/src/constants/insertbyInterface";
+import { Manpower } from "@/app/src/constants/ManpowerInterface";
 
-type UpdateDataRequestBody = {
-  itemsJSONOutput: ItemsJSON;
-  specificationsJSONOutput: SpecificationsJSON;
+type UpdateManpowerRequestBody = {
+  manpowerJSONOutput: Manpower[];
 };
-
 
 export async function PUT(req: Request) {
   try {
-    const body: UpdateDataRequestBody = await req.json();
-    const { itemsJSONOutput, specificationsJSONOutput } = body;
-    console.log(itemsJSONOutput)
-    console.log("this was items")
-    console.log(specificationsJSONOutput)
+    const body: UpdateManpowerRequestBody = await req.json();
+    const { manpowerJSONOutput } = body;
 
     await prisma.$transaction(async (tx) => {
-      for (const item of itemsJSONOutput) {
-        let productId: number;
-
-        // ---------- PRODUCT ----------
+      for (const item of manpowerJSONOutput) {
         if (item.item_id) {
-          const updated = await tx.product.update({
+          // ---------- UPDATE ----------
+          await tx.manpower.update({
             where: { id: Number(item.item_id) },
             data: {
-              project_name: item.project_name,
-              purchase_date: new Date(item.date),
-              vendor_name: item.vendor_name,
-              user_center: item.user_center,
-              item_name: item.item_name,
-              make: item.make,
-              model: item.model,
-              category: item.category,
-              price: item.price,
-              quantity: item.quantity,
-              gst:item.gst,
-              currency: item.currency,
+              post: item.post,
+              position: item.position,
+              no_of_officials: item.no_of_officials,
+              salary: item.salary,
+              date: item.date ? new Date(item.date) : null,
+              tax: item.tax,
+              qualifications: item.qualifications,
             },
           });
-          productId = updated.id;
         } else {
-          const created = await tx.product.create({
+          // ---------- CREATE ----------
+          await tx.manpower.create({
             data: {
-              project_name: item.project_name,
-              purchase_date: new Date(item.date),
-              vendor_name: item.vendor_name,
-              item_name: item.item_name,
-              user_center: item.user_center,
-              make: item.make,
-              model: item.model,
-              category: item.category,
-              price: item.price,
-              quantity: item.quantity,
-              gst:item.gst,
-              currency: item.currency,
+              post: item.post,
+              position: item.position,
+              no_of_officials: item.no_of_officials,
+              salary: item.salary,
+              date: item.date ? new Date(item.date) : null,
+              tax: item.tax,
+              qualifications: item.qualifications,
             },
           });
-          productId = created.id;
-        }
-
-        // ---------- SPECIFICATIONS ----------
-        // Filter specs belonging to this item
-        const itemSpecs = specificationsJSONOutput.filter(
-          (s) => s.item_id === item.item_id || s.item_name === item.item_name
-        );
-
-        for (const spec of itemSpecs) {
-          if (spec.spec_id) {
-            // Update existing spec
-            await tx.specification.update({
-              where: { id: Number(spec.spec_id) },
-              data: { specification: spec.specification },
-            });
-          } else {
-            // Create new spec
-            await tx.specification.create({
-              data: {
-                specification: spec.specification,
-                product_id: productId,
-              },
-            });
-          }
         }
       }
     });
 
     return NextResponse.json(
-      { message: "Data updated successfully" },
+      { message: "Manpower data updated successfully" },
       { status: 200 }
     );
   } catch (error) {
-    console.error("[UPDATE_DATA_ERROR]", error);
+    console.error("[UPDATE_MANPOWER_ERROR]", error);
     return NextResponse.json(
-      { error: "Failed to update data" },
+      { error: "Failed to update manpower data" },
       { status: 500 }
     );
   }

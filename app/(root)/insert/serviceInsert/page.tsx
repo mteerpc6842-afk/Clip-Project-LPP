@@ -63,7 +63,7 @@ function Insert() {
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* By Interface */}
               <Link
-                href="/insert/newRecord/ByInterface"
+                href="/insert/serviceInsert/newRecord/ByInterface"
                 className="rounded-2xl border border-white/40 bg-white/70 backdrop-blur-lg p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
               >
                 <h3 className="text-lg font-medium text-gray-900">
@@ -76,7 +76,7 @@ function Insert() {
 
               {/* By Documents */}
               <Link
-                href="/insert/newRecord/ByDocs"
+                href="/insert/serviceInsert/newRecord/ByDocs"
                 className="rounded-2xl border border-white/40 bg-white/70 backdrop-blur-lg p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
               >
                 <h3 className="text-lg font-medium text-gray-900">

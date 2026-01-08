@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 
 type UploadExcelCardsProps = {
   onProductExcelUpload?: (file: File) => void;
@@ -12,6 +13,10 @@ export default function UploadExcelCards({
   onProductExcelUpload,
   onSpecificationExcelUpload,
 }: UploadExcelCardsProps) {
+
+  const pathname = usePathname();
+  const product = pathname?.endsWith("productInsert/newRecord/ByDocs") ?? false
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
       {/* Product Excel */}
@@ -21,7 +26,7 @@ export default function UploadExcelCards({
         helperText="Download the required Excel format to upload product purchase data correctly."
         accept=".xlsx,.xls,.ods"
         allowedExtensions={["xlsx", "xls", "ods"]}
-        formatHref="/formats/product_excel_format.xlsx"
+        formatHref={product?"/formats/product_excel_format.xlsx":"Abraar isse change krr"}
         gradient="from-emerald-50 via-white to-emerald-100"
         onFileSelect={onProductExcelUpload}
       />
@@ -33,7 +38,7 @@ export default function UploadExcelCards({
         helperText="Download the required Excel format to upload product specifications accurately."
         accept=".xlsx,.xls,.ods"
         allowedExtensions={["xlsx", "xls", "ods"]}
-        formatHref="/formats/specification_excel_format.xlsx"
+        formatHref={product?"/formats/specification_excel_format.xlsx":"Isse bhi change krr"}
         gradient="from-sky-50 via-white to-sky-100"
         onFileSelect={onSpecificationExcelUpload}
       />

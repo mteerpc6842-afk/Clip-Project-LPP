@@ -8,17 +8,17 @@ export default function UploadPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!excelFile || !wordFile) {
+    if (!excelFile ) {
       alert("Please select both files");
       return;
     }
 
     const formData = new FormData();
-    formData.append("leaseCircuitItemsFile", excelFile);
-    formData.append("leaseCircuitSpecsFile", wordFile);
+    formData.append("itemsFile", excelFile);
+    // formData.append("leaseCircuitSpecsFile", wordFile);
 
     try {
-      const res = await fetch("/api/leaseCircuit/parseExcelData", {
+      const res = await fetch("/api/manpower/parseExcelData", {
         method: "POST",
         body: formData,
       });
