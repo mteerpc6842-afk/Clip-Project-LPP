@@ -5,13 +5,6 @@ import {
 } from '@/app/src/constants/LeaseCircuitInterface';
 import { prisma } from '@/app/src/lib/prisma';
 
-interface LeaseCircuitFilters {
-  project_name?: { contains: string };
-  vendor_name?: { contains: string };
-  from_location?: { contains: string };
-  to_location?: { contains: string };
-  date?: { gte: Date; lte: Date };
-}
 
 export type InsertLeaseCircuitRequestBody = {
   itemsJSONOutput: LeaseCircuitItemsJSON;
@@ -55,6 +48,7 @@ export async function POST(req: Request) {
             from_location: item.from_location ?? null,
             to_location: item.to_location,
             user_center:item.user_center,
+            file_name:item.file_name,
 
             bandwidth: item.bandwidth ?? null,
             no_of_circuits: item.no_of_circuits ?? null,

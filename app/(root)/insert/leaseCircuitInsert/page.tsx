@@ -7,14 +7,14 @@ function Insert() {
   const [showNewOptions, setShowNewOptions] = useState(false);
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-stone-100 via-amber-50 to-stone-200  flex items-center justify-center px-6">
+    <div className="min-h-screen w-full bg-gradient-to-br  from-rose-200 via-white to-emerald-300  flex items-center justify-center px-6">
       <div className="max-w-3xl w-full">
         {/* Glass Container */}
         <div className="rounded-3xl border border-white/30 bg-white/40 backdrop-blur-xl shadow-xl p-10 md:p-14">
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-semibold text-gray-900">
-              Manage Purchase Service Records
+              Manage Purchase Lease Circuit Records
             </h1>
             <p className="mt-4 text-gray-600 max-w-xl mx-auto">
               Choose how you want to work with purchase records in Clip.

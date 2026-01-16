@@ -99,18 +99,18 @@ const ManpowerUpdateTable: React.FC<ManpowerTableProps> = ({ items }) => {
 
       {/* TABLE */}
       <div className="w-full overflow-x-auto">
-        <table className="table-fixed w-full min-w-[1100px] border border-gray-300 rounded shadow">
+        <table className="table-fixed w-full border border-gray-300 rounded shadow">
           <thead className="bg-blue-600 text-white">
             <tr className="h-12 text-sm">
               <th className="w-10"></th>
-              <th className="px-4 text-left">Post</th>
-              <th className="px-4 text-left">Position</th>
-              <th className="px-4 text-left">Officials</th>
-              <th className="px-4 text-left">Salary</th>
-              <th className="px-4 text-left">Date</th>
-              <th className="px-4 text-left">Tax</th>
-              <th className="px-4 text-left">Qualifications</th>
-              <th className="px-4 text-center">Actions</th>
+              <th className="w-[18%] sm:w-[20%] lg:w-[22%] px-3 text-left border-l">Post</th>
+              <th className="w-[18%] sm:w-[20%] lg:w-[22%] px-3 text-left border-l">Position</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">No. of Officials</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">Salary</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">Date</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">Tax</th>
+              <th className="w-[18%] sm:w-[20%] lg:w-[22%] px-3 text-left border-l">Qualifications</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">Actions</th>
             </tr>
           </thead>
 
@@ -140,20 +140,20 @@ const ManpowerUpdateTable: React.FC<ManpowerTableProps> = ({ items }) => {
 
                   {/* CLICKABLE POST */}
                   <td
-                    className="px-4 py-2 cursor-pointer text-blue-600 hover:underline"
+                    className="max-h-24 overflow-y-auto break-words px-4 py-2 cursor-pointer text-blue-600 hover:underline"
                     onClick={() => handleItemClick(item)}
                   >
                     {item.post ?? "-"}
                   </td>
 
-                  <td className="px-4 py-2">{item.position ?? "-"}</td>
-                  <td className="px-4 py-2">{item.no_of_officials ?? "-"}</td>
-                  <td className="px-4 py-2">{item.salary ?? "-"}</td>
-                  <td className="px-4 py-2">{item.date ?? "-"}</td>
-                  <td className="px-4 py-2">{item.tax ?? "-"}</td>
-                  <td className="px-4 py-2">{item.qualifications ?? "-"}</td>
+                  <td className="px-4 py-2"><div className="max-h-24 overflow-y-auto break-words">{item.position ?? "-"}</div></td>
+                  <td className="px-4 py-2"><div className="max-h-24 overflow-y-auto break-words">{item.no_of_officials ?? "-"}</div></td>
+                  <td className="px-4 py-2"><div className="max-h-24 overflow-y-auto break-words">{item.salary ?? "-"}</div></td>
+                  <td className="px-4 py-2"><div className="max-h-24 overflow-y-auto break-words">{item.date ?? "-"}</div></td>
+                  <td className="px-4 py-2"><div className="max-h-24 overflow-y-auto break-words">{item.tax ?? "-"}</div></td>
+                  <td className="px-4 py-2"><div className="max-h-24 overflow-y-auto break-words">{item.qualifications ?? "-"}</div></td>
 
-                  <td className="px-4 text-center">
+                  <td className="px-4 py-2 text-center">
                     <button
                       onClick={() => setDeleteTarget(item.item_id!)}
                       className="text-red-600 hover:underline text-sm"

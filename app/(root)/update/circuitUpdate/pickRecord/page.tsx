@@ -102,6 +102,7 @@ export default function ResultsPage() {
         vendor_name: item.vendor_name?? "",
         user_center: item.user_center?? "",
         date: item.date,
+        file_name: item.file_name,
         from_location: item.from_location?? "",
         to_location: item.to_location?? "",
         bandwidth: item.bandwidth?? "",

@@ -26,7 +26,7 @@ export default function UploadExcelCards({
         helperText="Download the required Excel format to upload product purchase data correctly."
         accept=".xlsx,.xls,.ods"
         allowedExtensions={["xlsx", "xls", "ods"]}
-        formatHref={product?"/formats/product_excel_format.xlsx":"Abraar isse change krr"}
+        formatHref={product?"/formats/products_format.xlsx":"/formats/lease_circuit_items_format.xlsx"}
         gradient="from-emerald-50 via-white to-emerald-100"
         onFileSelect={onProductExcelUpload}
       />
@@ -38,7 +38,7 @@ export default function UploadExcelCards({
         helperText="Download the required Excel format to upload product specifications accurately."
         accept=".xlsx,.xls,.ods"
         allowedExtensions={["xlsx", "xls", "ods"]}
-        formatHref={product?"/formats/specification_excel_format.xlsx":"Isse bhi change krr"}
+        formatHref={product?"/formats/products_specs_format.xlsx":"/formats/lease_circuit_specs_format.xlsx"}
         gradient="from-sky-50 via-white to-sky-100"
         onFileSelect={onSpecificationExcelUpload}
       />

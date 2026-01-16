@@ -28,6 +28,7 @@ export default function NewRecordByInterface({
       return {
         projectName: "",
         date: "",
+        file_name:"",
         vendorName: "",
         items: [] as Item[],
       };
@@ -48,6 +49,7 @@ export default function NewRecordByInterface({
         category: item.category,
         price: String(item.price),
         quantity: String(item.quantity),
+        file_name:item.file_name,
         currency: item.currency,
         gst:String(item.gst),
         specifications:
@@ -69,6 +71,7 @@ export default function NewRecordByInterface({
   const [projectName, setProjectName] = useState(initialState.projectName);
   const [date, setDate] = useState(initialState.date);
   const [vendorName, setVendorName] = useState(initialState.vendorName);
+  const [file_name,setFileName] = useState(initialState.file_name);
   const [items, setItems] = useState<Item[]>(initialState.items);
   const [collapsed, setCollapsed] = useState<boolean[]>(
     initialState.items.map(() => false)
@@ -94,6 +97,7 @@ const [modal, setModal] = useState<{
       ...prev,
       {
         item_name: "",
+        file_name:"",
         make: "",
         model: "",
         user_center: "",
@@ -182,13 +186,14 @@ const [modal, setModal] = useState<{
         user_center: item.user_center || "",
         vendor_name: vendorName,
         item_name: item.item_name,
+        file_name: file_name,
         make: item.make,
         model: item.model,
         category: item.category,
-        price: Number(item.price),
+        price: item.price,
         quantity: item.quantity,
         currency: item.currency,
-        gst: Number(item.gst),
+        gst: item.gst,
       }));
   
       const specificationsJSONOutput: SpecificationsJSON = items.flatMap(
@@ -258,6 +263,7 @@ const [modal, setModal] = useState<{
           <Input label="Project Name" value={projectName} onChange={setProjectName}  />
           <Input label="Date" type="date" value={date} onChange={setDate}  />
           <Input label="Vendor Name" value={vendorName} onChange={setVendorName}  />
+          <Input label="File Name" value={file_name?? ""} onChange={setFileName}  />
         </div>
 
         <div className="space-y-10">

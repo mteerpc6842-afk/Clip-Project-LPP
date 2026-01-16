@@ -37,6 +37,7 @@ export async function parseExcel(file: File): Promise<Manpower[]> {
       no_of_officials: record.no_of_officials || "",
       salary: record.salary || "",
       date: record.date || "",
+      file_name: record.file_name || "",
       tax: record.tax || "",
       qualifications: record.qualifications || "",
     };

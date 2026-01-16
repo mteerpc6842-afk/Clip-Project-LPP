@@ -96,6 +96,7 @@ export default function ResultsPage() {
       .map((item) => ({
         item_id: item.item_id!, // ✅ item_id only
         project_name: item.project_name,
+        file_name: item.file_name,
         vendor_name: item.vendor_name?? "",
         user_center: item.user_center?? "",
         date: item.date,

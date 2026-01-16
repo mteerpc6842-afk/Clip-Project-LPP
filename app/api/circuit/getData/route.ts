@@ -75,6 +75,7 @@ export async function GET(req: Request) {
         from_location: lc.from_location ?? '',
         to_location: lc.to_location,
         user_center:lc.user_center ?? '',
+        file_name:lc.file_name ?? '',
 
         bandwidth: lc.bandwidth ?? '',
         no_of_circuits: lc.no_of_circuits ?? '',

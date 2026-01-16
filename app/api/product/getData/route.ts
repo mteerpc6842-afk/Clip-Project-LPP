@@ -84,10 +84,11 @@ export async function GET(req: Request) {
         make: product.make ?? "",
         model: product.model ?? "",
         category: product.category ?? "",
-        price: Number(product.price ?? 0),
-        quantity: product.quantity ?? 0,
-        gst: Number(product.gst ?? 0),
+        price: product.price ?? "",
+        quantity: product.quantity ?? "",
+        gst: product.gst ?? "",
         currency: product.currency ?? "",
+        file_name:product.file_name ?? "",
       }));
   
       const specificationsJSONOutput = products.flatMap((product) =>

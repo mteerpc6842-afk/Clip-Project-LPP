@@ -31,6 +31,7 @@ export async function PUT(req: Request) {
               user_center:item.user_center,
               from_location: item.from_location,
               to_location: item.to_location,
+              file_name:item.file_name,
               bandwidth: item.bandwidth,
               no_of_circuits: item.no_of_circuits,
               one_time_charges: item.one_time_charges,

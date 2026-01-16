@@ -18,16 +18,17 @@ model Product {
   id            Int             @id @default(autoincrement())
   user_center   String?
   project_name  String   @db.MediumText
+  file_name     String?
   purchase_date DateTime
   vendor_name   String?
   item_name     String   @db.MediumText
   make          String?
   model         String?
   category      String?
-  price         Decimal?
+  price         String?
   quantity      String?
   currency      String?
-  gst           Int?
+  gst           String?
   created_at    DateTime        @default(now())
   specifications Specification[]
 }
@@ -48,7 +49,7 @@ model LeaseCircuit {
   currency                  String?
   project_name              String   @db.MediumText
   date                      DateTime
-
+  file_name                 String?
   vendor_name               String?
   user_center               String?
 
@@ -84,6 +85,7 @@ model Manpower {
   id                Int       @id @default(autoincrement())
 
   post              String?
+  file_name         String?
   position          String?
   no_of_officials   String?
   salary            String?

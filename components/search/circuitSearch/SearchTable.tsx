@@ -80,6 +80,7 @@ const CircuitTable: React.FC<ItemsTableProps> = ({
         startY,
         head: [[
           "Project",
+          "Date",
           "Center",
           "From",
           "To",
@@ -93,6 +94,7 @@ const CircuitTable: React.FC<ItemsTableProps> = ({
         ]],
         body: [[
           item.project_name,
+          item.date,
           item.user_center ?? "-",
           item.from_location ?? "-",
           item.to_location,
@@ -175,6 +177,8 @@ const CircuitTable: React.FC<ItemsTableProps> = ({
             <tr className="h-12 text-sm">
               <th className="w-10"></th>
               <th className="px-3 text-left border-l">Project</th>
+              <th className="px-3 text-left border-l">File Name</th>
+              <th className="px-3 text-left border-l">Date</th>
               <th className="px-3 text-left border-l">Center</th>
               <th className="px-3 text-left border-l">From</th>
               <th className="px-3 text-left border-l">To</th>
@@ -220,6 +224,8 @@ const CircuitTable: React.FC<ItemsTableProps> = ({
 
                   {[
                     item.project_name,
+                    item.file_name,
+                    item.date,
                     item.user_center,
                     item.from_location,
                     item.to_location,

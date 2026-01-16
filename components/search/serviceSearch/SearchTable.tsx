@@ -13,7 +13,6 @@ interface JsPDFWithAutoTable extends jsPDF {
 }
 
 
-
 type ManpowerTableProps = {
   items: Manpower[];
 };
@@ -104,19 +103,19 @@ const ManpowerTable: React.FC<ManpowerTableProps> = ({ items }) => {
         </button>
       </div>
 
-      <div className="w-full overflow-x-auto border rounded-lg shadow">
-        <table className="table-fixed w-full min-w-[1000px] border-collapse">
+      <div className="w-full overflow-x-auto border rounded-lg shadow bg-pink-900">
+        <table className="table-fixed w-full min-w-[1024px] border-collapse">
           {/* HEADER */}
           <thead className="bg-blue-600 text-white sticky top-0 z-10">
             <tr className="h-12 text-sm">
               <th className="w-10"></th>
-              <th className="px-3 text-left border-l">Post</th>
-              <th className="px-3 text-left border-l">Position</th>
-              <th className="px-3 text-left border-l">No. of Officials</th>
-              <th className="px-3 text-left border-l">Salary</th>
-              <th className="px-3 text-left border-l">Date</th>
-              <th className="px-3 text-left border-l">Tax</th>
-              <th className="px-3 text-left border-l">Qualifications</th>
+              <th className="w-[18%] sm:w-[20%] lg:w-[22%] px-3 text-left border-l">Post</th>
+              <th className="w-[18%] sm:w-[20%] lg:w-[22%] px-3 text-left border-l">Position</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">No. of Officials</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">Salary</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">Date</th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l">Tax</th>
+              <th className="w-[18%] sm:w-[20%] lg:w-[22%] px-3 text-left border-l">Qualifications</th>
             </tr>
           </thead>
 
@@ -156,7 +155,7 @@ const ManpowerTable: React.FC<ManpowerTableProps> = ({ items }) => {
                     item.qualifications,
                   ].map((value, i) => (
                     <td key={i} className="border-l px-3 py-2 align-top">
-                      <div className="break-words">{value ?? "-"}</div>
+                      <div className="max-h-24 overflow-y-auto break-words">{value ?? "-"}</div>
                     </td>
                   ))}
                 </tr>

@@ -83,6 +83,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
         head: [[
           "Item Name",
           "Project",
+          "Date",
           "Center",
           "Make",
           "Model",
@@ -96,6 +97,7 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
         body: [[
           item.item_name,
           item.project_name,
+          item.date,
           item.user_center || "-",
           item.make,
           item.model,
@@ -183,8 +185,14 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
               <th className="w-[18%] sm:w-[20%] lg:w-[22%] px-3 text-left border-l border-blue-300">
                 Item Name
               </th>
+              <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l border-blue-300">
+                File Name
+              </th>
               <th className="w-[10%] sm:w-[12%] lg:w-[8%] px-3 text-left border-l border-blue-300">
                 Project
+              </th>
+              <th className="w-[6%] sm:w-[7%] lg:w-[8%] px-3 text-left border-l border-blue-300">
+                Date
               </th>
               <th className="w-[5%] sm:w-[6%] lg:w-[8%] px-3 text-left border-l border-blue-300">
                 Center
@@ -246,7 +254,9 @@ const ItemsTable: React.FC<ItemsTableProps> = ({ items,  specificationQuery }) =
                   {/* CELLS */}
                   {[
                     item.item_name,
+                    item.file_name,
                     item.project_name,
+                    item.date,
                     item.user_center,
                     item.make,
                     item.model,

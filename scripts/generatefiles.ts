@@ -3,8 +3,8 @@ import { Document, Packer, Table, TableRow, TableCell, Paragraph, TextRun, Width
 
 async function generateWordFile() {
   const specifications = [
-    "16GB RAM",
-    "512GB SSD",
+    "Fiber Optic Cable",
+    "24/7 Support",
     "Intel i7 CPU",
     "Adjustable Lumbar Support",
     "Graphite Frame Color",

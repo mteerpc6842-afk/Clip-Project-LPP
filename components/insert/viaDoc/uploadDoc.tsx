@@ -28,7 +28,7 @@ export default function UploadDocumentCards({
         helperText="Download the required Excel format to ensure accurate data submission."
         accept=".xlsx,.xls,.ods"
         allowedExtensions={["xlsx", "xls", "ods"]}
-        formatHref={product?"/formats/purchase_format.xlsx":"Abraar is change krr"}
+        formatHref={product?"/formats/products_format.xlsx":"/formats/lease_circuit_items_format.xlsx"}
         gradient="from-emerald-50 via-white to-emerald-100"
         iconSrc="/svg/spreadsheet.svg"
         onFileSelect={onExcelUpload}
@@ -42,7 +42,7 @@ export default function UploadDocumentCards({
         accept=".pdf,.doc,.docx,.odt"
         allowedExtensions={["pdf", "doc", "docx", "odt"]}
 
-        formatHref={product?"/formats/product_details.docx":"Abraar is change krr"}
+        formatHref={product?"/formats/product_details.docx":"Have to change this"}
         gradient="from-indigo-50 via-white to-indigo-100"
         iconSrc="/svg/word.svg"
         onFileSelect={onDocUpload}

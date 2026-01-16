@@ -25,6 +25,7 @@ export default function LeaseCircuitNewRecordByInterface({
     if (!itemsJSON || itemsJSON.length === 0) {
       return {
         projectName: "",
+        file_name: "",
         date: "",
         vendorName: "",
         items: [] as LeaseCircuitItem[],
@@ -35,6 +36,7 @@ export default function LeaseCircuitNewRecordByInterface({
       projectName: itemsJSON[0].project_name,
       date: itemsJSON[0].date,
       vendorName: itemsJSON[0].vendor_name ?? "",
+      file_name: itemsJSON[0].file_name ?? "",
       items: itemsJSON.map((item) => ({
         ...item,
         specifications: specificationsJSON.map((s) => ({
@@ -48,6 +50,7 @@ export default function LeaseCircuitNewRecordByInterface({
   const [projectName, setProjectName] = useState(initialState.projectName);
   const [date, setDate] = useState(initialState.date);
   const [vendorName, setVendorName] = useState(initialState.vendorName);
+  const [file_name,setFileName] = useState(initialState.file_name);
   const [items, setItems] = useState<LeaseCircuitItem[]>(initialState.items);
   const [collapsed, setCollapsed] = useState<boolean[]>(
     initialState.items.map(() => false)
@@ -146,6 +149,7 @@ const updateSpec = (index: number, value: string) => {
         item_id: item.item_id,
         project_name: projectName,
         date,
+        file_name,
         vendor_name: vendorName,
         currency: item.currency,
         user_center:item.user_center,
@@ -223,6 +227,7 @@ const updateSpec = (index: number, value: string) => {
           <Input label="Project Name" value={projectName} onChange={setProjectName} />
           <Input label="Date" type="date" value={date} onChange={setDate} />
           <Input label="Vendor Name" value={vendorName} onChange={setVendorName} />
+          <Input label="File Name" value={file_name} onChange={setFileName} />
         </div>
 
         {/* Specifications (shown once) */}

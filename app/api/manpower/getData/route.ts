@@ -15,7 +15,7 @@ export async function GET(req: Request) {
     const post = searchParams.get("post");
     const position = searchParams.get("position");
     const qualifications = searchParams.get("qualifications");
-    const year = searchParams.get("year");
+    const year = searchParams.get("date");
 
     const where: ManpowerFilters = {};
 
@@ -54,6 +54,7 @@ export async function GET(req: Request) {
       position: m.position ?? "",
       no_of_officials: m.no_of_officials ?? "",
       salary: m.salary ?? "",
+      file_name:m.file_name ?? "",
       date: m.date ? m.date.toISOString().split("T")[0] : "",
       tax: m.tax ?? "",
       qualifications: m.qualifications ?? "",

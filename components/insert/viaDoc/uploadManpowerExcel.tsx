@@ -19,7 +19,7 @@ export default function UploadManpowerExcelCard({
         helperText="Download the required Excel format to upload manpower data correctly."
         accept=".xlsx,.xls,.ods"
         allowedExtensions={["xlsx", "xls", "ods"]}
-        formatHref="/formats/manpower_excel_format.xlsx"
+        formatHref="/formats/manpower_format.xlsx"
         gradient="from-indigo-50 via-white to-indigo-100"
         onFileSelect={onManpowerExcelUpload}
       />

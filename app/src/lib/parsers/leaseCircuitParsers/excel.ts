@@ -33,6 +33,7 @@ export async function parseExcel(file: File): Promise<LeaseCircuitItemsJSON> {
     return {
       currency: record.currency || "INR", // ✅ required
       project_name: record.project_name || "",
+      file_name:record.file_name || "",
       date: record.date || "",
       vendor_name: record.vendor_name || "",
       from_location: record.from_location || "",

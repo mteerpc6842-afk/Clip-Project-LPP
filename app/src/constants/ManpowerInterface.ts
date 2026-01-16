@@ -7,6 +7,7 @@ export type Manpower = {
     date?: string;
     tax?: string;
     qualifications?: string;
+    file_name?:string;
   };
   
   export type ManpowerJSON = Manpower[];

@@ -9,6 +9,7 @@ export type Item = {
   item_id?: number;
   item_name: string;
   user_center?: string;
+  file_name?:string;
   make: string;
   model: string;
   category: string;
@@ -27,14 +28,15 @@ export type ItemsJSON = {
   user_center?: string;
   date: string;
   vendor_name: string;
+  file_name?:string;
   item_name: string;
   make: string;
   model: string;
   category: string;
-  price: number;
+  price: string;
   quantity: string;
   currency: string;
-  gst:number
+  gst:string
 }[];
 
 export type SpecificationsJSON = {

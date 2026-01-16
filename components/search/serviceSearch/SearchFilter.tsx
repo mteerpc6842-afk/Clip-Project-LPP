@@ -76,7 +76,6 @@ export default function ManpowerSearchFilter() {
             />
             <input
               name="date"
-              type="date"
               placeholder="Date"
               value={filters.date}
               onChange={handleChange}

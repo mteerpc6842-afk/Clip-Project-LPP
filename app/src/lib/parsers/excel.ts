@@ -34,14 +34,15 @@ export async function parseExcel(file: File): Promise<ItemsJSON> {
       project_name:String(record.project_name??""),
       date:String(record.date??""),
       vendor_name:String(record.vendor_name??""),
+      file_name:String(record.file_name??""),
       item_name: String(record.item_name ?? ""),
       user_center:String(record.user_center??""),
       make: String(record.make ?? ""),
       model: String(record.model ?? ""),
       category: String(record.category ?? ""),
-      price: Number(record.price ?? 0),
+      price: String(record.price ?? ""),
       quantity: String(record.quantity ?? ""),
-      gst:Number((record.gst) ?? 0),
+      gst:String((record.gst) ?? ""),
       currency: String(record.currency ?? ""),
     };
   });

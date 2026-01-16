@@ -67,7 +67,6 @@ export default function ResultsManpowerPage() {
           />
           <input
             name="date"
-            type="date"
             placeholder="Date"
             value={filters.date}
             onChange={handleChange}

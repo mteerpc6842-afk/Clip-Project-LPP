@@ -17,6 +17,7 @@ export default function NewManpowerByInterface({ manpowerJSON }: Props) {
     if (!manpowerJSON || manpowerJSON.length === 0) {
       return {
         date: "",
+        file_name: "",
         manpower: [] as Manpower[],
       };
     }
@@ -26,6 +27,7 @@ export default function NewManpowerByInterface({ manpowerJSON }: Props) {
       manpower: manpowerJSON.map((m) => ({
         item_id: m.item_id,
         post: m.post ?? "",
+        file_name: m.file_name ?? "",
         position: m.position ?? "",
         no_of_officials: m.no_of_officials ?? "",
         salary: m.salary ?? "",
@@ -38,6 +40,7 @@ export default function NewManpowerByInterface({ manpowerJSON }: Props) {
 
   const [date, setDate] = useState(initialState.date);
   const [manpower, setManpower] = useState<Manpower[]>(initialState.manpower);
+  const [file_name,setFileName] = useState(initialState.file_name);
   const [collapsed, setCollapsed] = useState<boolean[]>(
     initialState.manpower.map(() => false)
   );
@@ -94,6 +97,7 @@ export default function NewManpowerByInterface({ manpowerJSON }: Props) {
       const manpowerJSONOutput: ManpowerJSON = manpower.map((m) => ({
         item_id: m.item_id,
         post: m.post,
+        file_name,
         position: m.position,
         no_of_officials: m.no_of_officials,
         salary: m.salary,
@@ -146,6 +150,7 @@ export default function NewManpowerByInterface({ manpowerJSON }: Props) {
 
         <div className="rounded-3xl bg-white/50 backdrop-blur-xl border p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           <Input label="Date" type="date" value={date || ""} onChange={setDate} />
+          <Input label="File Name" value={file_name || ""} onChange={setFileName} />
         </div>
 
         <div className="space-y-10">
@@ -169,7 +174,6 @@ export default function NewManpowerByInterface({ manpowerJSON }: Props) {
                   <Input label="Position" value={row.position ?? ""} onChange={(v) => updateRow(index, "position", v)} />
                   <Input label="No. of Officials" value={row.no_of_officials ?? ""} onChange={(v) => updateRow(index, "no_of_officials", v)} />
                   <Input label="Salary" value={row.salary ?? ""} onChange={(v) => updateRow(index, "salary", v)} />
-                  <Input label="Date" type="date" value={row.date ?? (date || "")} onChange={(v) => updateRow(index, "date", v)} />
                   <Input label="Tax" value={row.tax ?? ""} onChange={(v) => updateRow(index, "tax", v)} />
                   <Input label="Qualifications" value={row.qualifications ?? ""} onChange={(v) => updateRow(index, "qualifications", v)} />
                 </div>

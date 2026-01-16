@@ -74,6 +74,7 @@ export default function ResultsPage() {
         item_id: item.item_id!, // safe because of previous filter
         project_name: item.project_name,
         date: item.date,
+        file_name: item.file_name,
         user_center: item.user_center,
         vendor_name: item.vendor_name,
         item_name: item.item_name,

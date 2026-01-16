@@ -23,6 +23,7 @@ export async function PUT(req: Request) {
               no_of_officials: item.no_of_officials,
               salary: item.salary,
               date: item.date ? new Date(item.date) : null,
+              file_name:item.file_name,
               tax: item.tax,
               qualifications: item.qualifications,
             },

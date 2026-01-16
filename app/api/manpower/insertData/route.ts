@@ -19,6 +19,7 @@ export async function POST(req: Request) {
             position: manpower.position,
             no_of_officials: manpower.no_of_officials,
             salary: manpower.salary,
+            file_name:manpower.file_name,
             date: manpower.date ? new Date(manpower.date) : null,
             tax: manpower.tax,
             qualifications: manpower.qualifications,

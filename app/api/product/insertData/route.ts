@@ -2,16 +2,6 @@ import { prisma } from '@/app/src/lib/prisma';
 import { NextResponse } from 'next/server';
 import { ItemsJSON, SpecificationsJSON } from '@/app/src/constants/insertbyInterface';
 
-interface ProductFilters {
-  item_name?: { contains: string };
-  project_name?: { contains: string };
-  make?: { contains: string };
-  model?: { contains: string };
-  category?: { contains: string };
-  purchase_date?: { gte: Date; lte: Date };
-}
-
-
 
 export type InsertDataRequestBody = {
   itemsJSONOutput: ItemsJSON;
@@ -49,6 +39,7 @@ export async function POST(req: Request) {
             quantity: item.quantity,
             currency: item.currency,
             gst:item.gst,
+            file_name:item.file_name,
             specifications: {
               create: (specMap[itemKey] ?? []).map((specification) => ({
                 specification,
